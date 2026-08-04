@@ -16,8 +16,8 @@ class Login extends Component
         $this->validate([
             'pin' => 'required|digits_between:4,6',
         ], [
-            'pin.required' => 'Введите PIN',
-            'pin.digits_between' => 'PIN должен быть от 4 до 6 цифр',
+            'pin.required' => __('app.driver.login.pin_required'),
+            'pin.digits_between' => __('app.driver.login.pin_digits'),
         ]);
 
         $driver = Driver::whereNotNull('login_pin')
@@ -25,7 +25,7 @@ class Login extends Component
             ->first();
 
         if (!$driver || !$driver->user) {
-            $this->addError('pin', 'Неверный PIN');
+            $this->addError('pin', __('app.driver.login.pin_invalid'));
             return;
         }
 
@@ -48,7 +48,7 @@ class Login extends Component
     {
          return view('driver-app.pages.login')
         ->layout('driver-app.layouts.auth', [
-            'title' => 'Авторизация водителя'
+            'title' => __('app.driver.login.page_title')
         ]);
     }
 }

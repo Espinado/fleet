@@ -28,8 +28,10 @@ class EditDriver extends Component
     // IDs
     public ?int $citizenship_id = null;
     public ?int $declared_country_id = null;
+    public ?int $declared_region_id = null;
     public ?int $declared_city_id = null;
     public ?int $actual_country_id = null;
+    public ?int $actual_region_id = null;
     public ?int $actual_city_id = null;
 
     // (у тебя в таблице actual_postcode строкой, судя по дампу — оставляем string)
@@ -106,6 +108,7 @@ class EditDriver extends Component
         $this->company_id = $driver->company_id;
 
         $this->declared_country_id = $driver->declared_country_id;
+        $this->declared_region_id = $driver->declared_region_id;
         $this->declared_city_id = $driver->declared_city_id;
         $this->declared_street = $driver->declared_street;
         $this->declared_building = $driver->declared_building;
@@ -113,6 +116,7 @@ class EditDriver extends Component
         $this->declared_postcode = $driver->declared_postcode;
 
         $this->actual_country_id = $driver->actual_country_id;
+        $this->actual_region_id = $driver->actual_region_id;
         $this->actual_city_id = $driver->actual_city_id;
         $this->actual_street = $driver->actual_street;
         $this->actual_building = $driver->actual_building;
@@ -145,11 +149,13 @@ class EditDriver extends Component
 
     public function updatedDeclaredCountryId()
     {
+        $this->declared_region_id = null;
         $this->declared_city_id = null;
     }
 
     public function updatedActualCountryId()
     {
+        $this->actual_region_id = null;
         $this->actual_city_id = null;
     }
 
@@ -194,6 +200,7 @@ class EditDriver extends Component
                 'email' => $this->email,
 
                 'declared_country_id' => $this->declared_country_id,
+                'declared_region_id' => $this->declared_region_id,
                 'declared_city_id' => $this->declared_city_id,
                 'declared_street' => $this->declared_street,
                 'declared_building' => $this->declared_building,
@@ -201,6 +208,7 @@ class EditDriver extends Component
                 'declared_postcode' => $this->declared_postcode,
 
                 'actual_country_id' => $this->actual_country_id,
+                'actual_region_id' => $this->actual_region_id,
                 'actual_city_id' => $this->actual_city_id,
                 'actual_street' => $this->actual_street,
                 'actual_building' => $this->actual_building,
@@ -243,26 +251,25 @@ class EditDriver extends Component
 
     public function render()
     {
-        $countries = config('countries');
+        $countries = app(\App\Services\Location\LocationRepository::class)->getCountries();
 
         // ✅ компании из БД
         $companies = Company::query()
             ->orderBy('name')
             ->get(['id', 'name', 'type', 'slug']);
 
-        $declaredCities = $this->declared_country_id
-            ? getCitiesByCountryId($this->declared_country_id)
-            : [];
-
-        $actualCities = $this->actual_country_id
-            ? getCitiesByCountryId($this->actual_country_id)
-            : [];
+        $declaredRegions = $this->declared_country_id && function_exists('getRegionsByCountryId') ? getRegionsByCountryId($this->declared_country_id) : [];
+        $declaredCities = $this->declared_country_id ? getCitiesByCountryId($this->declared_country_id) : [];
+        $actualRegions = $this->actual_country_id && function_exists('getRegionsByCountryId') ? getRegionsByCountryId($this->actual_country_id) : [];
+        $actualCities = $this->actual_country_id ? getCitiesByCountryId($this->actual_country_id) : [];
 
         return view('livewire.drivers.edit-driver', [
-            'companies'      => $companies,
-            'countries'      => $countries,
-            'declaredCities' => $declaredCities,
-            'actualCities'   => $actualCities,
+            'companies'       => $companies,
+            'countries'       => $countries,
+            'declaredRegions' => $declaredRegions,
+            'declaredCities'  => $declaredCities,
+            'actualRegions'   => $actualRegions,
+            'actualCities'    => $actualCities,
         ])->layout('layouts.app', [
             'title' => __('app.drivers.title'),
         ]);

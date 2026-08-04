@@ -14,6 +14,7 @@ class OrderStep extends Model
         'transport_order_id',
         'type',
         'country_id',
+        'region_id',
         'city_id',
         'address',
         'date',

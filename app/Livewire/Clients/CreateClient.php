@@ -18,12 +18,14 @@ class CreateClient extends Component
 
     // 📍 Юридический адрес
     public ?int $jur_country_id = null;
+    public ?int $jur_region_id = null;
     public ?int $jur_city_id = null;
     public $jur_address;
     public $jur_post_code;
 
     // 🏠 Фактический адрес
     public ?int $fiz_country_id = null;
+    public ?int $fiz_region_id = null;
     public ?int $fiz_city_id = null;
     public $fiz_address;
     public $fiz_post_code;
@@ -40,12 +42,14 @@ class CreateClient extends Component
 
         // Юридический адрес
         'jur_country_id' => 'required|integer',
+        'jur_region_id' => 'nullable|integer',
         'jur_city_id' => 'required|integer',
         'jur_address' => 'nullable|string|max:255',
         'jur_post_code' => 'nullable|string|max:20',
 
         // Фактический адрес
         'fiz_country_id' => 'nullable|integer',
+        'fiz_region_id' => 'nullable|integer',
         'fiz_city_id' => 'nullable|integer',
         'fiz_address' => 'nullable|string|max:255',
         'fiz_post_code' => 'nullable|string|max:20',
@@ -54,11 +58,13 @@ class CreateClient extends Component
     // 🔄 Сброс города при смене страны
     public function updatedJurCountryId($value)
     {
+        $this->jur_region_id = null;
         $this->jur_city_id = null;
     }
 
     public function updatedFizCountryId($value)
     {
+        $this->fiz_region_id = null;
         $this->fiz_city_id = null;
     }
 
@@ -76,19 +82,18 @@ class CreateClient extends Component
     // 🎨 Рендер
     public function render()
     {
-        $countries = config('countries');
+        $countries = app(\App\Services\Location\LocationRepository::class)->getCountries();
 
-        $jurCities = $this->jur_country_id
-            ? getCitiesByCountryId($this->jur_country_id)
-            : [];
-
-        $fizCities = $this->fiz_country_id
-            ? getCitiesByCountryId($this->fiz_country_id)
-            : [];
+        $jurRegions = $this->jur_country_id && function_exists('getRegionsByCountryId') ? getRegionsByCountryId($this->jur_country_id) : [];
+        $jurCities = $this->jur_country_id ? getCitiesByCountryId($this->jur_country_id) : [];
+        $fizRegions = $this->fiz_country_id && function_exists('getRegionsByCountryId') ? getRegionsByCountryId($this->fiz_country_id) : [];
+        $fizCities = $this->fiz_country_id ? getCitiesByCountryId($this->fiz_country_id) : [];
 
         return view('livewire.clients.create-client', [
             'countries' => $countries,
+            'jurRegions' => $jurRegions,
             'jurCities' => $jurCities,
+            'fizRegions' => $fizRegions,
             'fizCities' => $fizCities,
         ])->layout('layouts.app', [
         'title' => 'New client'

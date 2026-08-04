@@ -6,7 +6,7 @@
     <div class="flex items-start justify-between gap-3">
         <div>
             <h2 class="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                💶 Izdevumi par reisu
+                💶 {{ __('app.trip.show.expenses_trip') }}
             </h2>
             <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 ID: {{ $trip->id }}
@@ -68,7 +68,7 @@
                     x-bind:disabled="fileUploading"
                     class="flex-shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98]
                            text-white font-medium rounded-xl px-6 py-2 transition disabled:opacity-60 disabled:cursor-not-allowed">
-                <span wire:loading.remove wire:target="expenseFile,saveExpense">Pievienot</span>
+                <span wire:loading.remove wire:target="expenseFile,saveExpense">{{ __('app.common.add') }}</span>
                 <span wire:loading wire:target="expenseFile,saveExpense" class="animate-pulse">⏳ {{ __('app.please_wait') }}</span>
             </button>
         </div>
@@ -77,7 +77,7 @@
 
             {{-- Category --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kategorija</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('app.driver.expenses.category') }}</label>
                 <select wire:model.blur="category"
                         class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800
                                text-gray-800 dark:text-gray-100 rounded-xl">
@@ -90,7 +90,7 @@
 
             {{-- Description --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Apraksts</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('app.driver.expenses.description') }}</label>
                 <input type="text"
                        wire:model="description"
                        class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800
@@ -100,7 +100,7 @@
 
             {{-- Amount --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Summa (€)</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('app.driver.expenses.amount') }}</label>
                 <input type="number" wire:model.blur="amount" step="0.01"
                        class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800
                               text-gray-800 dark:text-gray-100 rounded-xl">
@@ -109,7 +109,7 @@
 
             {{-- Date --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Datums</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('app.driver.expenses.date') }}</label>
                 <input type="date" wire:model.blur="expense_date"
                        class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800
                               text-gray-800 dark:text-gray-100 rounded-xl">
@@ -119,7 +119,7 @@
             {{-- File --}}
             <div class="flex flex-col w-full">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Fails (nav obligāti)
+                    {{ __('app.driver.expenses.file') }}
                 </label>
                 <input type="file"
                        wire:model="expenseFile"
@@ -150,7 +150,7 @@
                 @click="open = !open"
                 class="w-full bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100
                        px-4 py-3 rounded-2xl flex items-center justify-between font-semibold">
-            🔎 Filtri
+            🔎 {{ __('app.trip.expenses.filters') }}
             <span class="text-xs" x-text="open ? '▲' : '▼'"></span>
         </button>
 
@@ -159,7 +159,7 @@
             <div class="relative">
                 <input type="text"
                        wire:model.live="search"
-                       placeholder="🔍 Meklēt aprakstā, kategorijā..."
+                       placeholder="{{ __('app.trip.expenses.search_placeholder') }}"
                        class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800
                               rounded-xl px-3 py-3 pr-10 text-sm text-gray-800 dark:text-gray-100">
 
@@ -175,7 +175,7 @@
             <div class="grid grid-cols-2 gap-3">
                 {{-- Per page --}}
                 <div>
-                    <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Rindas</label>
+                    <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">{{ __('app.trip.expenses.rows_label') }}</label>
                     <select wire:model="perPage"
                             class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800
                                    rounded-xl text-sm px-3 py-3 text-gray-800 dark:text-gray-100">
@@ -191,13 +191,13 @@
                             @click="$wire.set('search','')"
                             class="w-full rounded-xl px-3 py-3 text-sm font-semibold
                                    bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 active:scale-[0.98]">
-                        Notīrīt
+                        {{ __('app.stats.events.clear') }}
                     </button>
                 </div>
             </div>
 
             <div class="text-xs text-gray-500 dark:text-gray-400">
-                Padoms: “Notīrīt” iztīra meklēšanu. Kārtošana paliek (galdiņā uz datora).
+                {{ __('app.trip.expenses.filter_hint') }}
             </div>
         </div>
     </div>
@@ -209,7 +209,7 @@
         <div class="relative w-64">
             <input type="text"
                    wire:model.live="search"
-                   placeholder="🔍 Meklēt aprakstā, kategorijā..."
+                   placeholder="{{ __('app.trip.expenses.search_placeholder') }}"
                    class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-xl px-3 py-2 pr-9 text-sm">
 
             @if($search)
@@ -224,9 +224,9 @@
         {{-- Per page --}}
         <select wire:model="perPage"
                 class="border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-xl text-sm px-3 py-2">
-            <option value="10">10 rindas</option>
-            <option value="25">25 rindas</option>
-            <option value="50">50 rindas</option>
+            <option value="10">{{ __('app.trip.expenses.rows_option', ['n' => 10]) }}</option>
+            <option value="25">{{ __('app.trip.expenses.rows_option', ['n' => 25]) }}</option>
+            <option value="50">{{ __('app.trip.expenses.rows_option', ['n' => 50]) }}</option>
         </select>
     </div>
 
@@ -348,7 +348,7 @@
                                        class="inline-flex items-center justify-center rounded-xl px-3 py-2
                                               text-sm font-medium bg-gray-100 dark:bg-gray-800
                                               text-gray-800 dark:text-gray-100 active:scale-[0.98]">
-                                        Atvērt failu
+                                        {{ __('app.trip.expenses.open_file') }}
                                     </a>
                                 </div>
                             @endif
@@ -360,7 +360,7 @@
             @empty
                 <div class="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/30 p-6 text-center">
                     <div class="text-gray-600 dark:text-gray-300 font-medium">Nav izdevumu</div>
-                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Pievieno pirmo izdevumu augšā.</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ __('app.trip.expenses.empty_hint') }}</div>
                 </div>
             @endforelse
         </div>
@@ -373,21 +373,21 @@
                     <thead class="bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 uppercase text-xs">
                         <tr>
                             <th class="px-3 py-2 cursor-pointer" wire:click="sortBy('expense_date')">
-                                Datums
+                                {{ __('app.driver.expenses.date') }}
                                 @if($sortField === 'expense_date')
                                     {{ $sortDirection === 'asc' ? '↑' : '↓' }}
                                 @endif
                             </th>
 
                             <th class="px-3 py-2 cursor-pointer" wire:click="sortBy('category')">
-                                Kategorija
+                                {{ __('app.driver.expenses.category') }}
                                 @if($sortField === 'category')
                                     {{ $sortDirection === 'asc' ? '↑' : '↓' }}
                                 @endif
                             </th>
 
                             <th class="px-3 py-2 cursor-pointer" wire:click="sortBy('description')">
-                                Detalizēti
+                                {{ __('app.driver.expenses.description') }}
                                 @if($sortField === 'description')
                                     {{ $sortDirection === 'asc' ? '↑' : '↓' }}
                                 @endif
@@ -400,7 +400,7 @@
                                 @endif
                             </th>
 
-                            <th class="px-3 py-2">Fails</th>
+                            <th class="px-3 py-2">{{ __('app.driver.step_docs.file') }}</th>
                         </tr>
                     </thead>
 
@@ -505,7 +505,7 @@
                                                 <img src="{{ $url }}" class="w-12 h-12 rounded-lg object-cover border dark:border-gray-700" alt="Expense file">
                                             </a>
                                         @else
-                                            <a href="{{ $url }}" target="_blank" rel="noopener" class="text-indigo-600 dark:text-indigo-300 underline">Atvērt</a>
+                                            <a href="{{ $url }}" target="_blank" rel="noopener" class="text-indigo-600 dark:text-indigo-300 underline">{{ __('app.common.open') }}</a>
                                         @endif
                                     @else
                                         <span class="text-gray-400">—</span>
@@ -539,15 +539,15 @@
     <div class="mt-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-200">
         @if($this->isFiltered)
             <div>
-                Kopā (pēc filtrēšanas):
+                {{ __('app.trip.expenses.total_filtered') }}
                 €{{ number_format($this->filteredTotal, 2, ',', ' ') }}
             </div>
             <div class="text-gray-500 text-xs">
-                Pilnā summa: €{{ number_format($this->totalAll, 2, ',', ' ') }}
+                {{ __('app.trip.expenses.total_full') }} €{{ number_format($this->totalAll, 2, ',', ' ') }}
             </div>
         @else
             <div>
-                Kopējā summa:
+                {{ __('app.trip.expenses.total') }}
                 €{{ number_format($this->totalAll, 2, ',', ' ') }}
             </div>
         @endif
@@ -561,7 +561,7 @@
                        text-gray-800 dark:text-gray-100 shadow-lg active:scale-[0.99]"
                 x-data
                 @click="window.dispatchEvent(new CustomEvent('expenses-open-filters')); window.scrollTo({ top: 0, behavior: 'smooth' });">
-            🔎 Filtri
+            🔎 {{ __('app.trip.expenses.filters') }}
         </button>
 
         <button type="button"
@@ -569,7 +569,7 @@
                        shadow-lg active:scale-[0.99]"
                 x-data
                 @click="window.scrollTo({ top: 0, behavior: 'smooth' });">
-            ➕ Pievienot izdevumu
+            ➕ {{ __('app.trip.expenses.add_expense') }}
         </button>
     </div>
 

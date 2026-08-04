@@ -132,7 +132,7 @@
                             ->pluck('country_id')
                             ->filter()
                             ->unique()
-                            ->map(fn($id) => config("countries.$id.iso"))
+                            ->map(fn($id) => getCountryIsoById($id))
                             ->filter()
                             ->implode(' → ');
 
@@ -281,7 +281,7 @@
                         ->pluck('country_id')
                         ->filter()
                         ->unique()
-                        ->map(fn($id) => config("countries.$id.iso"))
+                        ->map(fn($id) => getCountryIsoById($id))
                         ->filter()
                         ->implode(' → ');
 

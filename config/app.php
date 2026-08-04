@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Fleet manager'),
+    'name' => env('APP_NAME', 'Fleet Management'),
 
     /*
     |--------------------------------------------------------------------------
@@ -90,10 +90,9 @@ return [
     |
     */
 
-    // Fiksēta lietotnes valoda — latviešu
-    'locale' => 'lv',
+    'locale' => env('APP_LOCALE', 'ru'),
 
-    'fallback_locale' => 'lv',
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'lv'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

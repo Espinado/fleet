@@ -55,6 +55,7 @@ class CreateOrder extends Component
             'uid'           => (string) Str::uuid(),
             'type'          => 'loading',
             'country_id'    => null,
+            'region_id'     => null,
             'city_id'       => null,
             'address'       => null,
             'date'          => null,
@@ -63,7 +64,7 @@ class CreateOrder extends Component
             'order'         => count($this->steps) + 1,
             'notes'         => null,
         ];
-        $this->stepCities[] = ['cities' => []];
+        $this->stepCities[] = ['regions' => [], 'cities' => []];
     }
 
     public function removeStep(int $index): void
@@ -83,9 +84,9 @@ class CreateOrder extends Component
         $stepIndex = (int) ($parts[0] ?? 0);
         $field = $parts[1] ?? null;
         if ($field === 'country_id' && isset($this->stepCities[$stepIndex])) {
-            $this->stepCities[$stepIndex]['cities'] = function_exists('getCitiesByCountryId')
-                ? (getCitiesByCountryId((int) $value) ?? [])
-                : [];
+            $this->stepCities[$stepIndex]['regions'] = function_exists('getRegionsByCountryId') ? (getRegionsByCountryId((int) $value) ?? []) : [];
+            $this->stepCities[$stepIndex]['cities'] = function_exists('getCitiesByCountryId') ? (getCitiesByCountryId((int) $value) ?? []) : [];
+            $this->steps[$stepIndex]['region_id'] = null;
             $this->steps[$stepIndex]['city_id'] = null;
         }
     }
@@ -97,9 +98,9 @@ class CreateOrder extends Component
         }
         $id = $countryId !== null && $countryId !== '' ? (int) $countryId : null;
         $this->steps[$stepIndex]['country_id'] = $id;
-        $this->stepCities[$stepIndex]['cities'] = $id !== null && function_exists('getCitiesByCountryId')
-            ? (getCitiesByCountryId($id) ?? [])
-            : [];
+        $this->stepCities[$stepIndex]['regions'] = $id !== null && function_exists('getRegionsByCountryId') ? (getRegionsByCountryId($id) ?? []) : [];
+        $this->stepCities[$stepIndex]['cities'] = $id !== null && function_exists('getCitiesByCountryId') ? (getCitiesByCountryId($id) ?? []) : [];
+        $this->steps[$stepIndex]['region_id'] = null;
         $this->steps[$stepIndex]['city_id'] = null;
     }
 
@@ -183,6 +184,7 @@ class CreateOrder extends Component
                 'transport_order_id' => $order->id,
                 'type'               => $s['type'] ?? 'loading',
                 'country_id'         => $s['country_id'] ?? null,
+                'region_id'          => $s['region_id'] ?? null,
                 'city_id'            => $s['city_id'] ?? null,
                 'address'            => $s['address'] ?? null,
                 'date'               => !empty($s['date']) ? $s['date'] : null,
@@ -232,7 +234,7 @@ class CreateOrder extends Component
     {
         $companies = Company::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']);
         $clients = \App\Models\Client::query()->orderBy('company_name')->get(['id', 'company_name']);
-        $countries = config('countries', []);
+        $countries = app(\App\Services\Location\LocationRepository::class)->getCountries();
 
         return view('livewire.orders.create-order', [
             'companies' => $companies,

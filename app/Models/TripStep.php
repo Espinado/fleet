@@ -18,6 +18,7 @@ class TripStep extends Model
         'type',        // loading | unloading
         'client_id',   // ответственный клиент за точку
         'country_id',
+        'region_id',
         'city_id',
         'address',
         'contact_phone_1',

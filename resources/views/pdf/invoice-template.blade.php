@@ -3,7 +3,7 @@
 <html lang="lv">
 <head>
     <meta charset="UTF-8">
-    <title>Faktūrrēķins</title>
+    <title>{{ __('app.pdf.invoice.title') }}</title>
 
     <style>
         @font-face {
@@ -89,8 +89,8 @@
         {{-- ==== HEADER: DATE & INVOICE NUMBER ==== --}}
         <table class="no-border">
             <tr>
-                <td class="cell">Datums: {{ $invoice_date }}</td>
-                <td class="cell text-right">Faktūrrēķins Nr.: {{ $invoice_nr }}</td>
+                <td class="cell">{{ __('app.pdf.invoice.date') }} {{ $invoice_date }}</td>
+                <td class="cell text-right">{{ __('app.pdf.invoice.number') }} {{ $invoice_nr }}</td>
             </tr>
         </table>
 
@@ -98,22 +98,22 @@
         <table class="no-border mt-3">
             <tr>
                 <td class="cell" style="width:50%;">
-                    <div class="fw-bold">Piegādātājs</div>
+                    <div class="fw-bold">{{ __('app.pdf.invoice.supplier') }}</div>
                     <div class="fw-bold">{{ $expeditor['name'] }}</div>
-                    <div>Vien. reģ. Nr.: {{ $expeditor['reg_nr'] }}</div>
-                    <div>Adrese: {{ $expeditor['address'] }}, {{ $expeditor['city'] }}</div>
-                    <div>Valsts: {{ $expeditor['country'] }}</div>
-                    <div>E-pasts: {{ $expeditor['email'] }}</div>
-                    <div>Tālrunis: {{ $expeditor['phone'] }}</div>
-                    <div>Banka: {{ $expeditor['bank_name'] }} {{ $expeditor['bic'] }}</div>
-                    <div>Konts: {{ $expeditor['iban'] }}</div>
+                    <div>{{ __('app.pdf.invoice.reg_nr') }} {{ $expeditor['reg_nr'] }}</div>
+                    <div>{{ __('app.pdf.invoice.address') }} {{ $expeditor['address'] }}, {{ $expeditor['city'] }}</div>
+                    <div>{{ __('app.pdf.invoice.country') }} {{ $expeditor['country'] }}</div>
+                    <div>{{ __('app.pdf.invoice.email') }} {{ $expeditor['email'] }}</div>
+                    <div>{{ __('app.pdf.invoice.phone') }} {{ $expeditor['phone'] }}</div>
+                    <div>{{ __('app.pdf.invoice.bank') }} {{ $expeditor['bank_name'] }} {{ $expeditor['bic'] }}</div>
+                    <div>{{ __('app.pdf.invoice.account') }} {{ $expeditor['iban'] }}</div>
                 </td>
 
                 <td class="cell" style="width:50%;">
-                    <div class="fw-bold">Maksātājs ({{ $payer['label'] }})</div>
+                    <div class="fw-bold">{{ __('app.pdf.invoice.payer', ['label' => $payer['label']]) }}</div>
                     <div class="fw-bold">{{ $payer['name'] }}</div>
-                    <div>Vien. reģ. Nr.: {{ $payer['reg_nr'] }}</div>
-                    <div>Adrese: {{ $payer['address'] }}</div>
+                    <div>{{ __('app.pdf.invoice.reg_nr') }} {{ $payer['reg_nr'] }}</div>
+                    <div>{{ __('app.pdf.invoice.address') }} {{ $payer['address'] }}</div>
                     <div>{{ $payer['city'] }}, {{ $payer['country'] }}</div>
                 </td>
             </tr>
@@ -122,9 +122,9 @@
         {{-- ==== ORDER & DATES ==== --}}
         <table class="table-border mt-5">
             <tr>
-                <th class="cell text-center" style="width:33.33%;">Pasūtījuma Nr.</th>
-                <th class="cell text-center" style="width:33.33%;">Iekraušanas datums</th>
-                <th class="cell text-center" style="width:33.33%;">Izkraušanas datums</th>
+                <th class="cell text-center" style="width:33.33%;">{{ __('app.pdf.invoice.order_nr') }}</th>
+                <th class="cell text-center" style="width:33.33%;">{{ __('app.pdf.invoice.loading_date') }}</th>
+                <th class="cell text-center" style="width:33.33%;">{{ __('app.pdf.invoice.unloading_date') }}</th>
             </tr>
             <tr>
                 <td class="cell text-center">{{ $order_nr ?: '—' }}</td>
@@ -140,12 +140,12 @@
         {{-- ==== MAIN SERVICES TABLE ==== --}}
         <table class="table-border mt-3">
            <tr>
-    <th class="cell text-center" style="width:6%;">Nr.</th>
-    <th class="cell" style="width:36%;">Nosaukums</th>
-    <th class="cell text-center" style="width:16%;">Mērvienība</th>
-    <th class="cell text-center nowrap" style="width:12%;">Daudzums</th>
-    <th class="cell text-center" style="width:15%;">Cena</th>
-    <th class="cell text-center" style="width:15%;">Summa</th>
+    <th class="cell text-center" style="width:6%;">{{ __('app.pdf.invoice.col_nr') }}</th>
+    <th class="cell" style="width:36%;">{{ __('app.pdf.invoice.col_name') }}</th>
+    <th class="cell text-center" style="width:16%;">{{ __('app.pdf.invoice.col_unit') }}</th>
+    <th class="cell text-center nowrap" style="width:12%;">{{ __('app.pdf.invoice.col_qty') }}</th>
+    <th class="cell text-center" style="width:15%;">{{ __('app.pdf.invoice.col_price') }}</th>
+    <th class="cell text-center" style="width:15%;">{{ __('app.pdf.invoice.col_amount') }}</th>
 </tr>
 
             @php $nr = 1; @endphp
@@ -154,7 +154,7 @@
                     <td class="cell text-center">{{ $nr++ }}</td>
 
                     <td class="cell">
-                        Transporta pakalpojumi <br>
+                        {{ __('app.pdf.invoice.transport_services') }} <br>
                         {{-- {{ $loading_country_iso }} – {{ $unloading_country_iso }} --}}
 
                         <div style="margin-left:4mm;">
@@ -163,14 +163,14 @@
                         </div>
 
                         <div style="margin-left:4mm;">
-                            CMR Nr.: {{ $cg->cmr_nr ?? $order_nr }}
+                            {{ __('app.pdf.invoice.cmr_nr') }} {{ $cg->cmr_nr ?? $order_nr }}
                         </div>
                          <div style="margin-left:4mm;">
-                            Invoice Nr.: {{ $cg->supplier_invoice_nr }}
+                            {{ __('app.pdf.invoice.invoice_nr') }} {{ $cg->supplier_invoice_nr }}
                         </div>
                     </td>
 
-                    <td class="cell text-center">Reiss</td>
+                    <td class="cell text-center">{{ __('app.pdf.invoice.trip_unit') }}</td>
                     <td class="cell text-center">1.00</td>
                     <td class="cell amount">{{ number_format($cg->price, 2, '.', ' ') }}</td>
                     <td class="cell amount">{{ number_format($cg->price, 2, '.', ' ') }}</td>
@@ -179,9 +179,12 @@
                 <tr>
                     <td class="cell text-center">{{ $nr++ }}</td>
                     <td class="cell">
-                        Dikstāve ({{ (int)$delay_days }} {{ (int)$delay_days === 1 ? 'diena' : 'dienas' }})
+                        {{ __('app.pdf.invoice.demurrage', [
+                            'days' => (int) $delay_days,
+                            'day_word' => (int) $delay_days === 1 ? __('app.pdf.invoice.day') : __('app.pdf.invoice.days'),
+                        ]) }}
                     </td>
-                    <td class="cell text-center">Dienas</td>
+                    <td class="cell text-center">{{ __('app.pdf.invoice.days_unit') }}</td>
                     <td class="cell text-center">{{ (int)$delay_days }}</td>
                     <td class="cell amount">{{ number_format($delay_amount_per_day ?? $delay_amount_no_vat, 2, '.', ' ') }}</td>
                     <td class="cell amount">{{ number_format($delay_amount_no_vat, 2, '.', ' ') }}</td>
@@ -192,14 +195,14 @@
             {{-- ✅ TOTALS без rowspan и без огромной пустоты --}}
             <tr>
                 <td class="cell" colspan="4"></td>
-                <td class="cell fw-bold">Kopā:</td>
+                <td class="cell fw-bold">{{ __('app.pdf.invoice.total') }}</td>
                 <td class="cell amount fw-bold">{{ number_format($subtotal, 2, '.', ' ') }}</td>
             </tr>
             <tr>
                 <td class="cell" colspan="4"></td>
               @php $taxPercent = (float) data_get($cargos->first(), 'tax_percent', 21); @endphp
 <td class="cell">
-    PVN {{ rtrim(rtrim(number_format($taxPercent, 2, '.', ''), '0'), '.') }}%
+    {{ str_replace(':percent', rtrim(rtrim(number_format($taxPercent, 2, '.', ''), '0'), '.'), __('app.pdf.invoice.vat')) }}
     @if($taxPercent == 0)
         <sup style="font-size:9px;">*</sup>
     @endif
@@ -208,14 +211,14 @@
             </tr>
             <tr>
                 <td class="cell" colspan="4"></td>
-                <td class="cell fw-bold">Summa apmaksai:</td>
+                <td class="cell fw-bold">{{ __('app.pdf.invoice.amount_due') }}</td>
                 <td class="cell amount fw-bold">{{ number_format($total, 2, '.', ' ') }}</td>
             </tr>
         </table>
 
         {{-- ==== SUM IN WORDS ==== --}}
         <div class="mt-3">
-            <span class="fw-bold">Summa vārdiem:</span> {{ $sum_in_words ?: '—' }}
+            <span class="fw-bold">{{ __('app.pdf.invoice.sum_in_words') }}</span> {{ $sum_in_words ?: '—' }}
         </div>
 
         @if(($taxPercent ?? 21) == 0)
@@ -228,7 +231,7 @@
         {{-- ==== FOOTER ==== --}}
         <div class="footer">
             <div class="signature-note">
-                Rēķins sagatavots elektroniski un derīgs bez paraksta
+                {{ __('app.pdf.invoice.footer') }}
             </div>
         </div>
 

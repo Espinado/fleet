@@ -1682,7 +1682,7 @@ class CreateTrip extends Component
 
         return view('livewire.trips.create-trip', [
             'clients'            => Client::orderBy('company_name')->get(),
-            'countries'          => config('countries', []),
+            'countries'          => app(\App\Services\Location\LocationRepository::class)->getCountries(),
             'expeditors'         => $expeditors,
             'carrierCompanies'   => $this->carrierCompanies,
             'externalCarriers'   => $this->externalCarriers,

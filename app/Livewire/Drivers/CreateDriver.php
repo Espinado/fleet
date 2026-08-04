@@ -27,11 +27,13 @@ class CreateDriver extends Component
 
     // Адрес (Declared)
     public ?int $declared_country_id = null;
+    public ?int $declared_region_id = null;
     public ?int $declared_city_id = null;
     public $declared_street, $declared_building, $declared_room, $declared_postcode;
 
     // Адрес (Actual)
     public ?int $actual_country_id = null;
+    public ?int $actual_region_id = null;
     public ?int $actual_city_id = null;
     public $actual_street, $actual_building, $actual_room, $actual_postcode;
 
@@ -67,6 +69,7 @@ class CreateDriver extends Component
 
             // Declared address
             'declared_country_id' => 'required|integer',
+            'declared_region_id'  => 'nullable|integer',
             'declared_city_id'    => 'required|integer',
             'declared_street'     => 'required|string|max:255',
             'declared_building'   => 'required|string|max:50',
@@ -75,6 +78,7 @@ class CreateDriver extends Component
 
             // Actual address
             'actual_country_id' => 'required|integer',
+            'actual_region_id'  => 'nullable|integer',
             'actual_city_id'    => 'required|integer',
             'actual_street'     => 'required|string|max:255',
             'actual_building'   => 'required|string|max:50',
@@ -157,6 +161,7 @@ private function generateUniquePin(): string
                 'citizenship_id'      => $this->citizenship_id,
 
                 'declared_country_id' => $this->declared_country_id,
+                'declared_region_id'  => $this->declared_region_id,
                 'declared_city_id'    => $this->declared_city_id,
                 'declared_street'     => $this->declared_street,
                 'declared_building'   => $this->declared_building,
@@ -164,6 +169,7 @@ private function generateUniquePin(): string
                 'declared_postcode'   => $this->declared_postcode,
 
                 'actual_country_id'   => $this->actual_country_id,
+                'actual_region_id'    => $this->actual_region_id,
                 'actual_city_id'      => $this->actual_city_id,
                 'actual_street'       => $this->actual_street,
                 'actual_building'     => $this->actual_building,
@@ -230,36 +236,34 @@ private function generateUniquePin(): string
     // ================= EVENTS =================
     public function updatedDeclaredCountryId($value)
     {
+        $this->declared_region_id = null;
         $this->declared_city_id = null;
     }
 
     public function updatedActualCountryId($value)
     {
+        $this->actual_region_id = null;
         $this->actual_city_id = null;
     }
 
     // ================= RENDER =================
     public function render()
     {
-        $countries = config('countries');
+        $countries = app(\App\Services\Location\LocationRepository::class)->getCountries();
         $companies = config('companies');
 
-        $declaredCities = $this->declared_country_id
-            ? getCitiesByCountryId($this->declared_country_id)
-            : [];
-
-        $actualCities = $this->actual_country_id
-            ? getCitiesByCountryId($this->actual_country_id)
-            : [];
-
-
-
+        $declaredRegions = $this->declared_country_id && function_exists('getRegionsByCountryId') ? getRegionsByCountryId($this->declared_country_id) : [];
+        $declaredCities = $this->declared_country_id ? getCitiesByCountryId($this->declared_country_id) : [];
+        $actualRegions = $this->actual_country_id && function_exists('getRegionsByCountryId') ? getRegionsByCountryId($this->actual_country_id) : [];
+        $actualCities = $this->actual_country_id ? getCitiesByCountryId($this->actual_country_id) : [];
 
         return view('livewire.drivers.create-driver', [
-            'companies'      => $companies,
-            'countries'      => $countries,
-            'declaredCities' => $declaredCities,
-            'actualCities'   => $actualCities,
+            'companies'       => $companies,
+            'countries'       => $countries,
+            'declaredRegions' => $declaredRegions,
+            'declaredCities'  => $declaredCities,
+            'actualRegions'   => $actualRegions,
+            'actualCities'    => $actualCities,
         ])->layout('layouts.app', [
             'title' => __('app.drivers.title'),
         ]);

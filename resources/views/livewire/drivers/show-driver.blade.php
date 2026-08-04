@@ -35,29 +35,29 @@
         <h2 class="text-xl font-semibold mb-2 border-b pb-1">👤 {{ __('app.driver.show.personal_info') }}</h2>
 
         <p>
-            <span class="font-semibold">Personas kods:</span>
+            <span class="font-semibold">{{ __('app.driver.show.pers_code') }}:</span>
             <span class="text-gray-700">{{ $driver->pers_code ?? '-' }}</span>
         </p>
 
         <p>
-            <span class="font-semibold">Tālrunis:</span>
+            <span class="font-semibold">{{ __('app.driver.show.phone') }}:</span>
             <span class="text-gray-700">{{ $driver->phone ?? '-' }}</span>
         </p>
 
         <p>
-            <span class="font-semibold">E-pasts:</span>
+            <span class="font-semibold">{{ __('app.driver.show.email') }}:</span>
             <span class="text-gray-700">{{ $driver->email ?? '-' }}</span>
         </p>
 
         <p>
-            <span class="font-semibold">Pilsonība:</span>
+            <span class="font-semibold">{{ __('app.driver.show.citizenship') }}:</span>
             <span class="text-gray-700">
-                {{ config('countries')[$driver->citizenship_id]['name'] ?? '-' }}
+                {{ getCountryById($driver->citizenship_id) ?? '-' }}
             </span>
         </p>
 
         <p>
-    <span class="font-semibold">Kompānija:</span>
+    <span class="font-semibold">{{ __('app.driver.show.company') }}:</span>
     <span class="text-gray-700">
         {{ $driver->company?->name ?? '-' }}
     </span>
@@ -90,12 +90,13 @@
         <span class="font-semibold">{{ __('app.driver.show.declared') }}:</span>
         <span class="text-gray-700">
             @php
-                $declaredCountry = config('countries')[$driver->declared_country_id]['name'] ?? '-';
+                $declaredCountry = getCountryById($driver->declared_country_id) ?? '-';
                 $declaredCities = getCitiesByCountryId($driver->declared_country_id);
-                $declaredCity = $declaredCities[$driver->declared_city_id]['name'] ?? '-';
+                $declaredCity = $declaredCities[$driver->declared_city_id]['display_name'] ?? $declaredCities[$driver->declared_city_id]['name'] ?? '-';
+                $declaredRegion = ($driver->declared_region_id && function_exists('getRegionNameById')) ? getRegionNameById($driver->declared_region_id) : null;
             @endphp
 
-            {{ $declaredCountry }}, {{ $declaredCity }},
+            {{ $declaredCountry }}@if($declaredRegion), {{ $declaredRegion }}@endif, {{ $declaredCity }},
             {{ $driver->declared_street ?? '-' }}
             {{ $driver->declared_building ?? '' }}
             {{ $driver->declared_room ?? '' }},
@@ -107,12 +108,13 @@
         <span class="font-semibold">{{ __('app.driver.show.actual') }}:</span>
         <span class="text-gray-700">
             @php
-                $actualCountry = config('countries')[$driver->actual_country_id]['name'] ?? '-';
+                $actualCountry = getCountryById($driver->actual_country_id) ?? '-';
                 $actualCities = getCitiesByCountryId($driver->actual_country_id);
-                $actualCity = $actualCities[$driver->actual_city_id]['name'] ?? '-';
+                $actualCity = $actualCities[$driver->actual_city_id]['display_name'] ?? $actualCities[$driver->actual_city_id]['name'] ?? '-';
+                $actualRegion = ($driver->actual_region_id && function_exists('getRegionNameById')) ? getRegionNameById($driver->actual_region_id) : null;
             @endphp
 
-            {{ $actualCountry }}, {{ $actualCity }},
+            {{ $actualCountry }}@if($actualRegion), {{ $actualRegion }}@endif, {{ $actualCity }},
             {{ $driver->actual_street ?? '-' }}
             {{ $driver->actual_building ?? '' }}
             {{ $driver->actual_room ?? '' }}

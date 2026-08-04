@@ -44,9 +44,9 @@ new #[Layout('layouts.guest')] class extends Component
     <div class="w-full max-w-md space-y-8">
         {{-- Logotips --}}
         <div class="flex flex-col items-center animate-fade-in">
-            <img src="{{ asset('images/icons/fleet.png') }}" alt="{{ config('app.name', 'Fleet Manager') }}" class="rounded-2xl shadow-md mb-4 object-cover" style="width: {{ config('app.logo.width') }}px; height: {{ config('app.logo.height') }}px;">
-            <h1 class="text-3xl font-bold text-gray-800 tracking-tight">{{ config('app.name', 'Fleet Manager') }}</h1>
-            <!-- <p class="text-gray-500 text-sm">Pierakstieties, lai turpinātu</p> -->
+            <img src="{{ asset('images/icons/fleet.png') }}" alt="{{ config('app.name', 'Fleet Management') }}" class="rounded-2xl shadow-md mb-4 object-cover" style="width: {{ config('app.logo.width') }}px; height: {{ config('app.logo.height') }}px;">
+            <h1 class="text-3xl font-bold text-gray-800 tracking-tight">{{ config('app.name', 'Fleet Management') }}</h1>
+            <p class="text-gray-500 text-sm">{{ __('app.auth.login_subtitle') }}</p>
         </div>
 
         {{-- Pieteikšanās forma --}}
@@ -62,7 +62,7 @@ new #[Layout('layouts.guest')] class extends Component
             <form wire:submit.prevent="login" action="{{ route('login') }}" class="space-y-4">
                 {{-- E-pasts --}}
                 <div>
-                    <x-input-label for="email" :value="__('Email')" />
+                    <x-input-label for="email" :value="__('app.auth.email')" />
                     <x-text-input
                         wire:model="form.email"
                         id="email"
@@ -71,14 +71,14 @@ new #[Layout('layouts.guest')] class extends Component
                         autofocus
                         autocomplete="username"
                         class="block w-full mt-1 rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200"
-                        placeholder="you@example.com"
+                        placeholder="{{ __('app.auth.email_placeholder') }}"
                     />
                     <x-input-error :messages="$errors->get('form.email')" class="mt-2" />
                 </div>
 
                 {{-- Parole --}}
                 <div>
-                    <x-input-label for="password" :value="__('Password')" />
+                    <x-input-label for="password" :value="__('app.auth.password')" />
                     <x-text-input
                         wire:model="form.password"
                         id="password"
@@ -86,13 +86,20 @@ new #[Layout('layouts.guest')] class extends Component
                         required
                         autocomplete="current-password"
                         class="block w-full mt-1 rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200"
-                        placeholder="••••••••"
+                        placeholder="{{ __('app.auth.password_placeholder') }}"
                     />
                     <x-input-error :messages="$errors->get('form.password')" class="mt-2" />
                 </div>
 
-                {{-- Nosūtīt --}}
-                <div class="flex items-center justify-end">
+                {{-- Отправка --}}
+                <div class="flex items-center justify-between">
+                    @if (Route::has('password.request'))
+                        <a class="text-sm text-gray-600 hover:text-gray-900 underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" href="{{ route('password.request') }}" wire:navigate>
+                            {{ __('app.auth.forgot_password_link') }}
+                        </a>
+                    @else
+                        <span></span>
+                    @endif
                     <button
                         type="submit"
                         wire:loading.attr="disabled"
@@ -118,7 +125,7 @@ new #[Layout('layouts.guest')] class extends Component
 
         {{-- Kājene --}}
         <p class="text-xs text-gray-500 text-center mt-6">
-            © {{ now()->year }} {{ config('app.name', 'Fleet Manager') }} 
+            © {{ now()->year }} {{ config('app.name', 'Fleet Management') }} 
         </p>
     </div>
 

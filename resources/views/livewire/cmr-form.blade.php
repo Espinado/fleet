@@ -8,16 +8,16 @@
     @endif
 
     <form wire:submit.prevent="generatePdf" class="space-y-6">
-        <h2 class="text-2xl font-bold">📄 Create CMR Document</h2>
+        <h2 class="text-2xl font-bold">📄 {{ __('app.cmr.title') }}</h2>
 
         <div class="grid grid-cols-2 gap-4">
             <div>
-                <label class="block font-medium">Shipper *</label>
+                <label class="block font-medium">{{ __('app.cmr.shipper') }}</label>
                 <input type="text" wire:model.blur="shipper_name" class="w-full border rounded p-2">
                 @error('shipper_name') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label class="block font-medium">Consignee *</label>
+                <label class="block font-medium">{{ __('app.cmr.consignee') }}</label>
                 <input type="text" wire:model.blur="consignee_name" class="w-full border rounded p-2">
                 @error('consignee_name') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
@@ -25,41 +25,41 @@
 
         <div class="grid grid-cols-2 gap-4">
             <div>
-                <label class="block font-medium">Loading Place *</label>
+                <label class="block font-medium">{{ __('app.cmr.loading_place') }}</label>
                 <input type="text" wire:model.blur="loading_place" class="w-full border rounded p-2">
                 @error('loading_place') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label class="block font-medium">Unloading Place *</label>
+                <label class="block font-medium">{{ __('app.cmr.unloading_place') }}</label>
                 <input type="text" wire:model.blur="unloading_place" class="w-full border rounded p-2">
                 @error('unloading_place') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
             </div>
         </div>
 
         <div>
-            <label class="block font-medium">Carrier *</label>
+            <label class="block font-medium">{{ __('app.cmr.carrier') }}</label>
             <input type="text" wire:model.blur="carrier" class="w-full border rounded p-2">
             @error('carrier') <p class="text-red-500 text-sm">{{ $message }}</p> @enderror
         </div>
 
         <div>
-            <label class="block font-medium">Attached Documents</label>
+            <label class="block font-medium">{{ __('app.cmr.attached_documents') }}</label>
             <textarea wire:model.blur="attached_documents" class="w-full border rounded p-2"></textarea>
         </div>
 
         {{-- Таблица грузов --}}
-        <h3 class="font-semibold text-lg border-b pb-1">📦 Cargo Items</h3>
+        <h3 class="font-semibold text-lg border-b pb-1">📦 {{ __('app.cmr.cargo_items') }}</h3>
         <div class="overflow-x-auto">
             <table class="w-full text-sm border">
                 <thead class="bg-gray-100">
                     <tr>
-                        <th class="border p-2">Marks</th>
-                        <th class="border p-2">Qty</th>
-                        <th class="border p-2">Pack</th>
-                        <th class="border p-2">Description</th>
-                        <th class="border p-2">Gross</th>
-                        <th class="border p-2">Volume</th>
-                        <th class="border p-2">Actions</th>
+                        <th class="border p-2">{{ __('app.cmr.marks') }}</th>
+                        <th class="border p-2">{{ __('app.cmr.qty') }}</th>
+                        <th class="border p-2">{{ __('app.cmr.pack') }}</th>
+                        <th class="border p-2">{{ __('app.cmr.description') }}</th>
+                        <th class="border p-2">{{ __('app.cmr.gross') }}</th>
+                        <th class="border p-2">{{ __('app.cmr.volume') }}</th>
+                        <th class="border p-2">{{ __('app.cmr.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -81,12 +81,12 @@
         </div>
 
         <button type="button" wire:click="addItem" class="mt-2 px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">
-            ➕ Add Item
+            ➕ {{ __('app.cmr.add_item') }}
         </button>
 
         <div class="flex justify-end pt-4 border-t">
             <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
-                💾 Generate PDF
+                💾 {{ __('app.cmr.generate_pdf') }}
             </button>
         </div>
     </form>

@@ -525,6 +525,7 @@ class EditTrip extends Component
                 'uid'        => $uid,
                 'type'       => $s->type,
                 'country_id' => $s->country_id,
+                'region_id'  => $s->region_id,
                 'city_id'    => $s->city_id,
                 'address'    => $s->address,
                 'contact_phone_1' => $s->contact_phone_1,
@@ -536,7 +537,8 @@ class EditTrip extends Component
             ];
 
             $this->stepCities[] = [
-                'cities' => getCitiesByCountryId((int) $s->country_id) ?? []
+                'cities'  => getCitiesByCountryId((int) $s->country_id) ?? [],
+                'regions' => getRegionsByCountryId((int) $s->country_id) ?? [],
             ];
         }
 
@@ -621,6 +623,7 @@ class EditTrip extends Component
             'uid'              => (string) Str::uuid(),
             'type'             => 'loading',
             'country_id'       => null,
+            'region_id'        => null,
             'city_id'          => null,
             'address'          => null,
             'contact_phone_1'  => null,
@@ -630,7 +633,7 @@ class EditTrip extends Component
             'order'            => count($this->steps) + 1,
             'notes'             => null,
         ];
-        $this->stepCities[] = ['cities' => []];
+        $this->stepCities[] = ['cities' => [], 'regions' => []];
     }
 
     public function removeStep($index): void
@@ -697,6 +700,8 @@ class EditTrip extends Component
 
         if ($field === 'country_id' && isset($this->stepCities[$stepIndex])) {
             $this->stepCities[$stepIndex]['cities'] = getCitiesByCountryId((int) $value) ?? [];
+            $this->stepCities[$stepIndex]['regions'] = getRegionsByCountryId((int) $value) ?? [];
+            $this->steps[$stepIndex]['region_id'] = null;
             $this->steps[$stepIndex]['city_id'] = null;
         }
     }
@@ -885,6 +890,8 @@ class EditTrip extends Component
             $this->steps[$si]['contact_phone_2'] = isset($step['contact_phone_2']) ? trim((string) $step['contact_phone_2']) : null;
             $cid = $step['country_id'] ?? null;
             $this->steps[$si]['country_id'] = ($cid !== null && $cid !== '') ? (int) $cid : null;
+            $regionId = $step['region_id'] ?? null;
+            $this->steps[$si]['region_id'] = ($regionId !== null && $regionId !== '') ? (int) $regionId : null;
             $cityId = $step['city_id'] ?? null;
             $this->steps[$si]['city_id'] = ($cityId !== null && $cityId !== '') ? (int) $cityId : null;
             $ord = $step['order'] ?? null;
@@ -1174,8 +1181,9 @@ class EditTrip extends Component
             'steps.*.uid'        => 'required|string',
             'steps.*.type'       => 'required|string|in:loading,unloading',
             'steps.*.country_id' => 'required|integer',
-            'steps.*.city_id'    => 'required|integer',
-            'steps.*.address'    => 'required|string',
+            'steps.*.region_id'   => 'nullable|integer',
+            'steps.*.city_id'    => 'nullable|integer',
+            'steps.*.address'    => 'nullable|string',
             'steps.*.contact_phone_1' => 'nullable|string|max:50',
             'steps.*.contact_phone_2' => 'nullable|string|max:50',
             'steps.*.date'       => 'required|date',
@@ -1258,7 +1266,7 @@ class EditTrip extends Component
             'steps.*.type.required'            => __('app.trip.validation.step_type_required'),
             'steps.*.country_id.required'      => __('app.trip.validation.step_country_required'),
             'steps.*.city_id.required'         => __('app.trip.validation.step_city_required'),
-            'steps.*.address.required'         => __('app.trip.validation.step_address_required'),
+            'steps.*.address.required'          => __('app.trip.validation.step_address_required'),
             'steps.*.date.required'            => __('app.trip.validation.step_date_required'),
             'steps.*.order.required'           => __('app.trip.validation.step_order_required'),
             'cargos.*.customer_id.required'   => __('app.trip.validation.cargo_customer_required'),
@@ -1452,6 +1460,7 @@ class EditTrip extends Component
                     'order'      => $i + 1,
                     'type'       => $s['type'],
                     'country_id' => $s['country_id'],
+                    'region_id'  => $s['region_id'] ?? null,
                     'city_id'    => $s['city_id'],
                     'address'    => $s['address'],
                     'contact_phone_1' => $s['contact_phone_1'] ?? null,
@@ -1575,7 +1584,7 @@ class EditTrip extends Component
 
         return view('livewire.trips.edit-trip', [
             'clients'            => Client::orderBy('company_name')->get(),
-            'countries'          => config('countries', []),
+            'countries'          => app(\App\Services\Location\LocationRepository::class)->getCountries(),
             'expeditors'         => $expeditors,
             'carrierCompanies'   => $this->carrierCompanies,
             'externalCarriers'   => $this->externalCarriers,

@@ -76,7 +76,7 @@
                 </div>
 
                 <div>
-                    <label class="block mb-1 font-medium">Puspiekabes tips *</label>
+                    <label class="block mb-1 font-medium">{{ __('app.vehicle.trailer_type') }} *</label>
                     <select wire:model="type_id"
                             class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-blue-500 @error('type_id') border-red-500 @enderror">
                         @foreach(config('trailer-types.types') as $id => $key)
@@ -87,14 +87,14 @@
                     </select>
                     @error('type_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     <p class="text-xs text-gray-500 mt-1">
-                        Noklusējums: {{ config('trailer-types.labels.' . (config('trailer-types.types.1') ?? 'cargo')) }}
+                        {{ __('app.vehicle.default_type', ['label' => config('trailer-types.labels.' . (config('trailer-types.types.1') ?? 'cargo'))]) }}
                     </p>
                 </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block mb-1 font-medium">VIN</label>
+                    <label class="block mb-1 font-medium">{{ __('app.vehicle.vin') }}</label>
                     <input type="text" wire:model.blur="vin"
                            class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-blue-500 @error('vin') border-red-500 @enderror">
                     @error('vin') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
@@ -145,7 +145,7 @@
         {{-- 3️⃣ APDROŠINĀŠANA --}}
         {{-- ========================================================= --}}
         <section class="space-y-4">
-            <h3 class="text-xl font-semibold border-b pb-2">💼 Apdrošināšana</h3>
+            <h3 class="text-xl font-semibold border-b pb-2">💼 {{ __('app.vehicle.insurance_section') }}</h3>
 
             <div class="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -187,19 +187,19 @@
         {{-- 4️⃣ TIR --}}
         {{-- ========================================================= --}}
         <section class="space-y-4">
-            <h3 class="text-xl font-semibold border-b pb-2">🚛 TIR</h3>
+            <h3 class="text-xl font-semibold border-b pb-2">🚛 {{ __('app.vehicle.tir_section') }}</h3>
 
             <div class="grid sm:grid-cols-2 gap-4">
 
                 <div>
-                    <label class="block mb-1 font-medium">TIR izsniegts</label>
+                    <label class="block mb-1 font-medium">{{ __('app.vehicle.tir_issued') }}</label>
                     <input type="date" wire:model.lazy="tir_issued"
                            class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-blue-500 @error('tir_issued') border-red-500 @enderror">
                     @error('tir_issued') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
-                    <label class="block mb-1 font-medium">TIR der līdz</label>
+                    <label class="block mb-1 font-medium">{{ __('app.vehicle.tir_expires') }}</label>
                     <input type="date" wire:model.lazy="tir_expired"
                            class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-blue-500 @error('tir_expired') border-red-500 @enderror">
                     @error('tir_expired') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
@@ -240,7 +240,7 @@
 
             {{-- Foto --}}
             <div>
-                <label class="block mb-1 font-medium">{{ __('app.truck.show.tech_passport_title') }} foto</label>
+                <label class="block mb-1 font-medium">{{ __('app.vehicle.tech_passport_photo') }}</label>
 
                 <input type="file" wire:model.live="tech_passport_photo" accept="image/*,application/pdf"
                        class="w-full border rounded-lg px-4 py-3 text-sm @error('tech_passport_photo') border-red-500 @enderror"

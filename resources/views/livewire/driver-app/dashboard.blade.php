@@ -201,9 +201,9 @@
                 <div class="flex items-start justify-between gap-3">
                     <div class="text-lg font-bold">
                         @if(($manualOdoMode ?? 'departure') === 'departure')
-                            🚛 Odometra ievade (izbraukšana)
+                            {{ __('app.driver.dashboard.odo_modal_departure') }}
                         @else
-                            🏁 Odometra ievade (atgriešanās)
+                            {{ __('app.driver.dashboard.odo_modal_return') }}
                         @endif
                     </div>
 
@@ -218,18 +218,18 @@
                 </div>
 
                 <div class="text-sm text-gray-600">
-                    Ievadiet odometra rādījumu (km).
+                    {{ __('app.driver.dashboard.odo_modal_hint') }}
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-gray-700">Odometrs (km)</label>
+                    <label class="text-xs font-semibold text-gray-700">{{ __('app.driver.dashboard.odo_label') }}</label>
                     <input
                         type="number"
                         inputmode="numeric"
                         step="1"
                         wire:model.blur="manualOdoKm"
                         class="w-full border-gray-300 rounded-xl text-base p-3 mt-1"
-                        placeholder="piem.: 123456"
+                        placeholder="{{ __('app.driver.dashboard.odo_placeholder') }}"
                     >
 
                     @error('manualOdoKm')
@@ -243,7 +243,7 @@
                         wire:click="cancelManualOdo"
                         class="w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-900 py-3 rounded-xl font-semibold"
                     >
-                        Atcelt
+                        {{ __('app.common.cancel') }}
                     </button>
 
                     <button
@@ -254,13 +254,13 @@
                         class="w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold
                                disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                        <span wire:loading.remove wire:target="saveManualOdo">💾 Saglabāt</span>
-                        <span wire:loading wire:target="saveManualOdo">⏳ Saglabā...</span>
+                        <span wire:loading.remove wire:target="saveManualOdo">💾 {{ __('app.common.save') }}</span>
+                        <span wire:loading wire:target="saveManualOdo">⏳ {{ __('app.common.saving') }}</span>
                     </button>
                 </div>
 
                 <div class="text-[11px] text-gray-500">
-                    Piezīme: odometrs tiek saglabāts manuāli (Mapon/CAN pagaidām netiek izmantots).
+                    {{ __('app.driver.dashboard.odo_note') }}
                 </div>
             </div>
         </div>

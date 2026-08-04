@@ -1,5 +1,17 @@
 <div class="p-4 sm:p-6 max-w-7xl mx-auto">
 
+    @php
+        $expSortCols = [
+            'type'        => __('app.exp.col_type'),
+            'name'        => __('app.exp.col_name'),
+            'document'    => __('app.exp.col_document'),
+            'expiry_date' => __('app.exp.col_expiry'),
+            'company'     => __('app.exp.col_company'),
+            'status'      => __('app.exp.col_status'),
+            'is_active'   => __('app.exp.col_active'),
+        ];
+    @endphp
+
     {{-- 🔝 Верхняя панель (адаптивная) --}}
     <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 mb-4">
 
@@ -37,15 +49,7 @@
                 <div x-show="open" @click.away="open = false"
                      class="absolute left-0 mt-1 w-48 bg-white border rounded-lg shadow-lg z-50 text-sm overflow-hidden">
 
-                    @foreach ([
-                        'type'        => 'Tips',
-                        'name'        => 'Nosaukums',
-                        'document'    => 'Dokuments',
-                        'expiry_date' => 'Derīgs līdz',
-                        'company'     => 'Kompānija',
-                        'status'      => 'Statuss',
-                        'is_active'   => 'Aktīvs',
-                    ] as $field => $label)
+                    @foreach ($expSortCols as $field => $label)
 
                         <button wire:click="sortBy('{{ $field }}')" @click="open = false"
                                 class="block w-full text-left px-3 py-2 hover:bg-gray-100
@@ -81,15 +85,7 @@
             <thead>
             <tr class="bg-gray-100 text-left text-sm">
                 @php
-                    $cols = [
-                        'type'        => __('app.exp.col_type'),
-                        'name'        => __('app.exp.col_name'),
-                        'document'    => __('app.exp.col_document'),
-                        'expiry_date' => __('app.exp.col_expiry'),
-                        'company'     => __('app.exp.col_company'),
-                        'status'      => __('app.exp.col_status'),
-                        'is_active'   => __('app.exp.col_active'),
-                    ];
+                    $cols = $expSortCols;
                 @endphp
 
                 @foreach($cols as $field => $label)
@@ -141,7 +137,7 @@
 
                     <td class="p-3 text-center">
                         <a href="/{{ strtolower($item->type) }}s/{{ $item->id }}"
-                           class="text-blue-600" title="Atvērt">👁️</a>
+                           class="text-blue-600" title="{{ __('app.common.open') }}">👁️</a>
                     </td>
                 </tr>
             @empty

@@ -11,17 +11,12 @@ class SetDriverLocale
     /**
      * Handle an incoming request.
      *
-     * Авто-выбор языка для DriverApp:
-     * - пытаемся определить по Accept-Language (ru, lv)
-     * - по умолчанию — lv
+     * Локаль Driver PWA: пока из config (ru по умолчанию).
+     * Переключатель языков добавим позже (supported: lv, ru, hu).
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $supported = ['lv', 'ru'];
-
-        $locale = $request->getPreferredLanguage($supported) ?: 'lv';
-
-        app()->setLocale($locale);
+        app()->setLocale(config('app.locale', 'ru'));
 
         return $next($request);
     }

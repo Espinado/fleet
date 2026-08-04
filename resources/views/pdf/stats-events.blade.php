@@ -3,7 +3,7 @@
 <html lang="lv">
 <head>
     <meta charset="UTF-8">
-    <title>{{ $title ?? 'Vadītāja notikumi' }}</title>
+    <title>{{ $title ?? __('app.stats.events.title') }}</title>
     <style>
         @page { size: A4 landscape; margin: 12mm; }
         * { box-sizing: border-box; }

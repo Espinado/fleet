@@ -4,25 +4,43 @@
         <label class="block font-medium">Country *</label>
         <select wire:model="{{ $countryId }}" class="w-full border rounded p-2">
             <option value="">Select country</option>
-            @foreach(config('countries') as $id => $country)
+            @foreach(getCountries() as $id => $country)
                 <option value="{{ $id }}">{{ $country['name'] }}</option>
             @endforeach
         </select>
         @error($countryId) <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
     </div>
 
+    @if($regionId ?? null)
+    {{-- Region (optional) --}}
+    <div>
+        <label class="block font-medium">{{ __('app.trip.edit.region') }}</label>
+        @php
+            $country = $this->{$countryId} ?? null;
+            $regions = $country && function_exists('getRegionsByCountryId') ? getRegionsByCountryId((int) $country) : [];
+        @endphp
+        <select wire:model="{{ $regionId }}" class="w-full border rounded p-2">
+            <option value="">—</option>
+            @foreach($regions as $id => $region)
+                <option value="{{ $id }}">{{ is_array($region) ? ($region['name'] ?? '') : $region }}</option>
+            @endforeach
+        </select>
+        @error($regionId) <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+    </div>
+    @endif
+
     {{-- City --}}
     <div>
         <label class="block font-medium">City *</label>
         @php
-            $country = $this->{$countryId} ?? null;
-            $cities = $country ? (config('cities.' . $country) ?? []) : [];
+            $countryVal = $this->{$countryId} ?? null;
+            $cities = $countryVal ? getCitiesByCountryId((int) $countryVal) : [];
         @endphp
 
         <select wire:model="{{ $cityId }}" class="w-full border rounded p-2" @disabled(empty($cities))>
             <option value="">Select city</option>
             @foreach($cities as $id => $city)
-                <option value="{{ $id }}">{{ $city }}</option>
+                <option value="{{ $id }}">{{ is_array($city) ? ($city['display_name'] ?? $city['name'] ?? '') : $city }}</option>
             @endforeach
         </select>
         @error($cityId) <span class="text-red-500 text-sm">{{ $message }}</span> @enderror

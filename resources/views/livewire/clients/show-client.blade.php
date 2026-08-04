@@ -90,6 +90,9 @@
                         <div class="mt-2 space-y-1 text-gray-700">
                             <div>{{ $client->jur_address ?? '—' }}</div>
                             <div>
+                                @if($client->jur_region_id && function_exists('getRegionNameById'))
+                                    {{ getRegionNameById($client->jur_region_id) }} —
+                                @endif
                                 {{ getCityById($client->jur_city_id ?? null, $client->jur_country_id ?? null) }}
                                 {{ $client->jur_post_code ?? '' }}
                             </div>
@@ -107,6 +110,9 @@
                         <div class="mt-2 space-y-1 text-gray-700">
                             <div>{{ $client->fiz_address ?? '—' }}</div>
                             <div>
+                                @if($client->fiz_region_id && function_exists('getRegionNameById'))
+                                    {{ getRegionNameById($client->fiz_region_id) }} —
+                                @endif
                                 {{ getCityById($client->fiz_city_id ?? null, $client->fiz_country_id ?? null) }}
                                 {{ $client->fiz_post_code ?? '' }}
                             </div>

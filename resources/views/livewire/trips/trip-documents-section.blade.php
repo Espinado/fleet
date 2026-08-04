@@ -6,7 +6,7 @@
     <div class="flex items-start justify-between gap-3">
         <div>
             <h2 class="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                📁 Dokumenti par reisu
+                {{ __('app.trip.documents.title') }}
             </h2>
             <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 ID: {{ $trip->id }}
@@ -68,10 +68,10 @@
                            text-white font-medium rounded-xl px-6 py-2 transition
                            disabled:opacity-60 disabled:cursor-not-allowed">
                 <span wire:loading.remove wire:target="documentFile,saveDocument">
-                    Augšupielādēt
+                    {{ __('app.trip.documents.upload') }}
                 </span>
                 <span wire:loading wire:target="documentFile,saveDocument" class="animate-pulse">
-                    ⏳ Augšupielāde...
+                    {{ __('app.trip.documents.uploading') }}
                 </span>
             </button>
         </div>
@@ -81,7 +81,7 @@
             {{-- Тип документа --}}
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Dokumenta tips
+                    {{ __('app.trip.documents.doc_type') }}
                 </label>
 
                 <select wire:model.blur="type"
@@ -90,7 +90,7 @@
 
                     {{-- TRIP DOCUMENTS --}}
                     @if(isset($types['trip']))
-                        <optgroup label="📁 Dokumenti par reisu">
+                        <optgroup label="{{ __('app.trip.documents.group_trip') }}">
                             @foreach ($types['trip'] as $enum)
                                 <option value="{{ $enum->value }}">{{ $enum->label() }}</option>
                             @endforeach
@@ -99,7 +99,7 @@
 
                     {{-- EXPENSES --}}
                     @if(isset($types['expenses']))
-                        <optgroup label="💰 Izdevumi">
+                        <optgroup label="💰 {{ __('app.trip.show.expenses_trip') }}">
                             @foreach ($types['expenses'] as $enum)
                                 <option value="{{ $enum->value }}">{{ $enum->label() }}</option>
                             @endforeach
@@ -108,7 +108,7 @@
 
                     {{-- STEP --}}
                     @if(isset($types['step']))
-                        <optgroup label="🚛 Iekraušana / Izkraušana">
+                        <optgroup label="{{ __('app.trip.documents.group_step') }}">
                             @foreach ($types['step'] as $enum)
                                 <option value="{{ $enum->value }}">{{ $enum->label() }}</option>
                             @endforeach
@@ -117,7 +117,7 @@
 
                     {{-- OTHER --}}
                     @if(isset($types['other']))
-                        <optgroup label="📦 Citi">
+                        <optgroup label="{{ __('app.trip.documents.group_other') }}">
                             @foreach ($types['other'] as $enum)
                                 <option value="{{ $enum->value }}">{{ $enum->label() }}</option>
                             @endforeach
@@ -133,11 +133,11 @@
 
             {{-- Название документа --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nosaukums</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('app.common.name') }}</label>
 
                 <input type="text"
                        wire:model.blur="name"
-                       placeholder="Piemēram: CMR 09.11.2025"
+                       placeholder="{{ __('app.trip.documents.name_placeholder') }}"
                        class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800
                               text-gray-800 dark:text-gray-100 rounded-xl focus:ring-indigo-500 focus:border-indigo-500">
 
@@ -148,7 +148,7 @@
 
             {{-- Файл --}}
             <div class="flex flex-col gap-2">
-                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Fails</label>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('app.driver.step_docs.file') }}</label>
 
                 <input type="file"
                        wire:model.live="documentFile"
@@ -237,7 +237,7 @@
                                        class="flex-1 inline-flex items-center justify-center rounded-xl px-3 py-2
                                               text-sm font-medium bg-gray-100 dark:bg-gray-800
                                               text-gray-800 dark:text-gray-100 active:scale-[0.98]">
-                                        Atvērt
+                                        {{ __('app.common.open') }}
                                     </a>
                                 @else
                                     <button type="button" disabled
@@ -255,8 +255,8 @@
 
             @empty
                 <div class="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/30 p-6 text-center">
-                    <div class="text-gray-600 dark:text-gray-300 font-medium">Nav dokumentu</div>
-                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Augšupielādē pirmo dokumentu augšā.</div>
+                    <div class="text-gray-600 dark:text-gray-300 font-medium">{{ __('app.trip.documents.empty') }}</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ __('app.trip.documents.empty_hint') }}</div>
                 </div>
             @endforelse
         </div>
@@ -266,11 +266,11 @@
             <table class="min-w-full border border-gray-200 dark:border-gray-700 text-sm">
                 <thead class="bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 uppercase text-xs">
                     <tr>
-                        <th class="px-3 py-2 text-left">Tips</th>
-                        <th class="px-3 py-2 text-left">Nosaukums</th>
+                        <th class="px-3 py-2 text-left">{{ __('app.driver.step_docs.type') }}</th>
+                        <th class="px-3 py-2 text-left">{{ __('app.common.name') }}</th>
                         <th class="px-3 py-2 text-left">{{ __('app.trip.show.step_column') }}</th>
-                        <th class="px-3 py-2 text-left">Datums</th>
-                        <th class="px-3 py-2 text-left">Fails</th>
+                        <th class="px-3 py-2 text-left">{{ __('app.driver.expenses.date') }}</th>
+                        <th class="px-3 py-2 text-left">{{ __('app.driver.step_docs.file') }}</th>
                     </tr>
                 </thead>
 
@@ -314,7 +314,7 @@
                                     @else
                                         <a href="{{ $url }}" target="_blank"
                                            class="text-indigo-600 dark:text-indigo-400 hover:underline">
-                                            Atvērt
+                                            {{ __('app.common.open') }}
                                         </a>
                                     @endif
                                 @else
@@ -327,7 +327,7 @@
                     @empty
                         <tr>
                             <td colspan="5" class="px-3 py-3 text-center text-gray-500 dark:text-gray-400">
-                                Nav dokumentu
+                                {{ __('app.trip.documents.empty') }}
                             </td>
                         </tr>
                     @endforelse
@@ -344,7 +344,7 @@
                        shadow-lg active:scale-[0.99]"
                 x-data
                 @click="window.scrollTo({ top: 0, behavior: 'smooth' });">
-            ⬆️ Augšupielādēt dokumentu
+            {{ __('app.trip.documents.upload_shortcut') }}
         </button>
     </div>
 

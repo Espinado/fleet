@@ -59,7 +59,7 @@ class TripRouteEditor extends Component
                 return [
                     'id'      => $s->id,
                     'type'    => $s->type,
-                    'country' => config("countries.{$s->country_id}.name") ?? '—',
+                    'country' => \getCountryById($s->country_id) ?? '—',
                     'city'    => $s->city_id ? (getCitiesByCountryId($s->country_id)[$s->city_id]['name'] ?? '—') : '—',
                     'address' => $s->address ?? '—',
                     'date'    => optional($s->date)->format('d.m.Y'),

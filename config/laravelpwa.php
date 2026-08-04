@@ -8,10 +8,10 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'name' => 'Fleet Manager',
+    'name' => 'Fleet Management',
 
     'manifest' => [
-        'name' => env('APP_NAME', 'Fleet Manager'),
+        'name' => env('APP_NAME', 'Fleet Management'),
         'short_name' => 'Fleet',
         'start_url' => '/dashboard',
         'background_color' => '#0d6efd',

@@ -155,28 +155,40 @@
             <div x-show="open" x-collapse class="px-0 pt-4 md:pt-4 md:!block space-y-8">
                 <div class="space-y-4">
                     <h4 class="font-semibold text-gray-700">{{ __('app.driver.create.declared') }}</h4>
-                    <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="grid sm:grid-cols-3 gap-4">
                         <div class="relative">
+                            <label class="block text-xs text-gray-500 mb-1">{{ __('app.driver.create.country_choose') }}</label>
                             <select wire:model.live="declared_country_id"
                                     class="w-full border rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-blue-500 min-h-[48px]">
-                                <option value="">{{ __('app.driver.create.country_choose') }}</option>
+                                <option value="">—</option>
                                 @foreach($countries as $id => $country)
                                     <option value="{{ $id }}">{{ is_array($country) ? $country['name'] : $country }}</option>
                                 @endforeach
                             </select>
-                            <div wire:loading wire:target="declared_country_id" class="absolute right-3 top-3">
+                            <div wire:loading wire:target="declared_country_id" class="absolute right-3 top-8">
                                 <div class="animate-spin h-4 w-4 border-2 border-blue-400 border-t-transparent rounded-full"></div>
                             </div>
                         </div>
-                        <div class="relative">
-                            <select wire:model="declared_city_id"
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">{{ __('app.trip.edit.region') }}</label>
+                            <select wire:model.live="declared_region_id"
                                     class="w-full border rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-blue-500 min-h-[48px]">
-                                <option value="">{{ __('app.driver.create.city_choose') }}</option>
-                                @foreach($declaredCities as $id => $city)
-                                    <option value="{{ $id }}">{{ is_array($city) ? $city['name'] : $city }}</option>
+                                <option value="">—</option>
+                                @foreach($declaredRegions ?? [] as $id => $region)
+                                    <option value="{{ $id }}">{{ is_array($region) ? ($region['name'] ?? '') : $region }}</option>
                                 @endforeach
                             </select>
-                            <div wire:loading wire:target="declared_city_id" class="absolute right-3 top-3">
+                        </div>
+                        <div class="relative">
+                            <label class="block text-xs text-gray-500 mb-1">{{ __('app.driver.create.city_choose') }}</label>
+                            <select wire:model="declared_city_id"
+                                    class="w-full border rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-blue-500 min-h-[48px]">
+                                <option value="">—</option>
+                                @foreach($declaredCities as $id => $city)
+                                    <option value="{{ $id }}">{{ is_array($city) ? ($city['display_name'] ?? $city['name']) : $city }}</option>
+                                @endforeach
+                            </select>
+                            <div wire:loading wire:target="declared_city_id" class="absolute right-3 top-8">
                                 <div class="animate-spin h-4 w-4 border-2 border-green-400 border-t-transparent rounded-full"></div>
                             </div>
                         </div>
@@ -194,28 +206,40 @@
                 </div>
                 <div class="space-y-4 border-t pt-4">
                     <h4 class="font-semibold text-gray-700">{{ __('app.driver.create.actual') }}</h4>
-                    <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="grid sm:grid-cols-3 gap-4">
                         <div class="relative">
+                            <label class="block text-xs text-gray-500 mb-1">{{ __('app.driver.create.country_choose') }}</label>
                             <select wire:model.live="actual_country_id"
                                     class="w-full border rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-blue-500 min-h-[48px]">
-                                <option value="">{{ __('app.driver.create.country_choose') }}</option>
+                                <option value="">—</option>
                                 @foreach($countries as $id => $country)
                                     <option value="{{ $id }}">{{ is_array($country) ? $country['name'] : $country }}</option>
                                 @endforeach
                             </select>
-                            <div wire:loading wire:target="actual_country_id" class="absolute right-3 top-3">
+                            <div wire:loading wire:target="actual_country_id" class="absolute right-3 top-8">
                                 <div class="animate-spin h-4 w-4 border-2 border-blue-400 border-t-transparent rounded-full"></div>
                             </div>
                         </div>
-                        <div class="relative">
-                            <select wire:model="actual_city_id"
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">{{ __('app.trip.edit.region') }}</label>
+                            <select wire:model.live="actual_region_id"
                                     class="w-full border rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-blue-500 min-h-[48px]">
-                                <option value="">{{ __('app.driver.create.city_choose') }}</option>
-                                @foreach($actualCities as $id => $city)
-                                    <option value="{{ $id }}">{{ is_array($city) ? $city['name'] : $city }}</option>
+                                <option value="">—</option>
+                                @foreach($actualRegions ?? [] as $id => $region)
+                                    <option value="{{ $id }}">{{ is_array($region) ? ($region['name'] ?? '') : $region }}</option>
                                 @endforeach
                             </select>
-                            <div wire:loading wire:target="actual_city_id" class="absolute right-3 top-3">
+                        </div>
+                        <div class="relative">
+                            <label class="block text-xs text-gray-500 mb-1">{{ __('app.driver.create.city_choose') }}</label>
+                            <select wire:model="actual_city_id"
+                                    class="w-full border rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-blue-500 min-h-[48px]">
+                                <option value="">—</option>
+                                @foreach($actualCities as $id => $city)
+                                    <option value="{{ $id }}">{{ is_array($city) ? ($city['display_name'] ?? $city['name']) : $city }}</option>
+                                @endforeach
+                            </select>
+                            <div wire:loading wire:target="actual_city_id" class="absolute right-3 top-8">
                                 <div class="animate-spin h-4 w-4 border-2 border-green-400 border-t-transparent rounded-full"></div>
                             </div>
                         </div>

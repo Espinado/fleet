@@ -3,7 +3,7 @@
     {{-- Header --}}
     <div class="flex items-center justify-between">
         <h2 class="text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-100">
-            📄 Dokumenti solim
+            {{ __('app.trip.documents.step_title') }}
         </h2>
         <span class="text-sm text-gray-500 dark:text-gray-400">
             {{ __('app.trip.show.step_id') }}: {{ $step->id }}
@@ -40,7 +40,7 @@
 
         {{-- Type --}}
         <div>
-            <label class="block text-sm font-medium">Tips</label>
+            <label class="block text-sm font-medium">{{ __('app.driver.step_docs.type') }}</label>
           <select wire:model.blur="type"
         class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-xl">
 
@@ -56,14 +56,14 @@
 
         {{-- Comment --}}
         <div>
-            <label class="block text-sm font-medium">Komentārs</label>
+            <label class="block text-sm font-medium">{{ __('app.driver.step_docs.comment') }}</label>
             <input type="text" wire:model.blur="comment"
                    class="w-full border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-xl">
         </div>
 
         {{-- File --}}
         <div>
-            <label class="block text-sm font-medium">Fails</label>
+            <label class="block text-sm font-medium">{{ __('app.driver.step_docs.file') }}</label>
 
             <input type="file"
                    wire:model="file"
@@ -84,8 +84,8 @@
                 wire:target="file,saveDocument"
                 x-bind:disabled="fileUploading"
                 class="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-6 py-2 disabled:opacity-60 disabled:cursor-not-allowed">
-            <span wire:loading.remove wire:target="file,saveDocument">Augšupielādēt</span>
-            <span wire:loading wire:target="file,saveDocument" class="animate-pulse">⏳ Lādē...</span>
+            <span wire:loading.remove wire:target="file,saveDocument">{{ __('app.driver.step_docs.upload') }}</span>
+            <span wire:loading wire:target="file,saveDocument" class="animate-pulse">{{ __('app.driver.step_docs.uploading') }}</span>
         </button>
     </div>
 </form>
@@ -96,10 +96,10 @@
         <table class="min-w-full border border-gray-200 dark:border-gray-700 text-sm">
             <thead class="bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 uppercase text-xs">
             <tr>
-                <th class="px-3 py-2 text-left">Tips</th>
-                <th class="px-3 py-2 text-left">Komentārs</th>
-                <th class="px-3 py-2 text-left">Datums</th>
-                <th class="px-3 py-2 text-left">Fails</th>
+                <th class="px-3 py-2 text-left">{{ __('app.driver.step_docs.type') }}</th>
+                <th class="px-3 py-2 text-left">{{ __('app.driver.step_docs.comment') }}</th>
+                <th class="px-3 py-2 text-left">{{ __('app.driver.step_docs.date') }}</th>
+                <th class="px-3 py-2 text-left">{{ __('app.driver.step_docs.file') }}</th>
             </tr>
             </thead>
 
@@ -127,7 +127,7 @@
                                 <img src="{{ $url }}" class="w-12 h-12 object-cover rounded-md">
                             </a>
                         @else
-                            <a href="{{ $url }}" target="_blank" class="text-indigo-600 underline">Open</a>
+                            <a href="{{ $url }}" target="_blank" class="text-indigo-600 underline">{{ __('app.common.open') }}</a>
                         @endif
                     </td>
 
@@ -136,7 +136,7 @@
             @empty
                 <tr>
                     <td colspan="4" class="px-3 py-3 text-center text-gray-500">
-                        Nav dokumentu
+                        {{ __('app.driver.step_docs.empty') }}
                     </td>
                 </tr>
             @endforelse

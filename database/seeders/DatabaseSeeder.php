@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
 
         $this->command->info('Seeding...');
         $this->call([
+            LocationFromConfigSeeder::class,
             CompaniesSeeder::class,
             ClientsTableSeeder::class,
             TruckSeeder::class,

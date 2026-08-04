@@ -9,7 +9,7 @@
         <h2 class="text-2xl font-semibold mb-1">✏️ {{ __('app.client.edit.title') }}</h2>
         <p class="text-gray-600 text-sm mb-6">{{ __('app.client.edit.subtitle') }}</p>
 
-        <div wire:loading.flex wire:target="save, jur_country_id, fiz_country_id"
+        <div wire:loading.flex wire:target="save, jur_country_id, jur_region_id, fiz_country_id, fiz_region_id"
              class="absolute inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-20 rounded-lg">
             <div class="animate-spin h-8 w-8 border-4 border-blue-500 border-t-transparent rounded-full"></div>
             <span class="ml-2 text-blue-600 text-sm">{{ __('app.client.edit.saving') }}</span>
@@ -61,11 +61,21 @@
                     </div>
 
                     <div>
+                        <label class="block text-sm font-medium mb-1">{{ __('app.trip.edit.region') }}</label>
+                        <select wire:model.live="jur_region_id" class="w-full border rounded px-3 py-2">
+                            <option value="">— {{ __('app.trip.edit.choose') }} —</option>
+                            @foreach($jurRegions ?? [] as $id => $region)
+                                <option value="{{ $id }}">{{ is_array($region) ? ($region['name'] ?? '') : $region }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
                         <label class="block text-sm font-medium mb-1">{{ __('app.client.edit.city') }} *</label>
                         <select wire:model.live="jur_city_id" class="w-full border rounded px-3 py-2">
                             <option value="">{{ __('app.client.edit.city_choose') }}</option>
                             @foreach($jurCities as $id => $city)
-                                <option value="{{ $id }}">{{ is_array($city) ? ($city['name'] ?? $city) : $city }}</option>
+                                <option value="{{ $id }}">{{ is_array($city) ? ($city['display_name'] ?? $city['name'] ?? $city) : $city }}</option>
                             @endforeach
                         </select>
                         @error('jur_city_id') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
@@ -95,11 +105,21 @@
                     </div>
 
                     <div>
+                        <label class="block text-sm font-medium mb-1">{{ __('app.trip.edit.region') }}</label>
+                        <select wire:model.live="fiz_region_id" class="w-full border rounded px-3 py-2">
+                            <option value="">— {{ __('app.trip.edit.choose') }} —</option>
+                            @foreach($fizRegions ?? [] as $id => $region)
+                                <option value="{{ $id }}">{{ is_array($region) ? ($region['name'] ?? '') : $region }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
                         <label class="block text-sm font-medium mb-1">{{ __('app.client.edit.city') }}</label>
                         <select wire:model="fiz_city_id" class="w-full border rounded px-3 py-2">
                             <option value="">{{ __('app.client.edit.city_choose') }}</option>
                             @foreach($fizCities as $id => $city)
-                                <option value="{{ $id }}">{{ is_array($city) ? ($city['name'] ?? $city) : $city }}</option>
+                                <option value="{{ $id }}">{{ is_array($city) ? ($city['display_name'] ?? $city['name'] ?? $city) : $city }}</option>
                             @endforeach
                         </select>
                     </div>

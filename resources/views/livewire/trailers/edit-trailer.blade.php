@@ -42,7 +42,7 @@
             {{-- Pamatinformācija --}}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block font-medium">Puspiekabes tips *</label>
+                    <label class="block font-medium">{{ __('app.vehicle.trailer_type') }} *</label>
 
                     <select wire:model="type_id"
                             class="border rounded px-3 py-2 w-full @error('type_id') border-red-500 @enderror">
@@ -116,12 +116,12 @@
             {{-- TIR --}}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label>TIR izsniegts</label>
+                    <label>{{ __('app.vehicle.tir_issued') }}</label>
                     <input type="date" wire:model.blur="tir_issued" class="border rounded px-3 py-2 w-full">
                     @error('tir_issued') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
                 </div>
                 <div>
-                    <label>TIR der līdz</label>
+                    <label>{{ __('app.vehicle.tir_expires') }}</label>
                     <input type="date" wire:model.blur="tir_expired" class="border rounded px-3 py-2 w-full">
                     @error('tir_expired') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
                 </div>
@@ -157,7 +157,7 @@
 
             {{-- VIN --}}
             <div>
-                <label>VIN</label>
+                <label>{{ __('app.vehicle.vin') }}</label>
                 <input type="text" wire:model.blur="vin" class="border rounded px-3 py-2 w-full">
                 @error('vin') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
             </div>

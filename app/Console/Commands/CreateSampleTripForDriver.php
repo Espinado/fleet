@@ -63,7 +63,7 @@ class CreateSampleTripForDriver extends Command
         $expeditor = $carrier;
 
         // Pick any country/city from config
-        $countries = config('countries', []);
+        $countries = app(\App\Services\Location\LocationRepository::class)->getCountries();
         if (empty($countries)) {
             $this->error('config/countries.php is empty or not configured.');
             return self::FAILURE;

@@ -98,7 +98,7 @@
         if (preg_match('/^steps\.(\d+)\.(.+)$/', $key, $m)) {
             $num = (int)$m[1] + 1;
             $field = $m[2];
-            $labels = ['type' => __('app.trip.edit.type'), 'date' => __('app.trip.edit.date_time'), 'time' => __('app.trip.edit.date_time'), 'order' => __('app.trip.edit.order'), 'country_id' => __('app.trip.edit.country'), 'city_id' => __('app.trip.edit.city'), 'address' => __('app.trip.edit.address'), 'notes' => __('app.trip.edit.notes')];
+            $labels = ['type' => __('app.trip.edit.type'), 'date' => __('app.trip.edit.date_time'), 'time' => __('app.trip.edit.date_time'), 'order' => __('app.trip.edit.order'), 'country_id' => __('app.trip.edit.country'), 'region_id' => __('app.trip.edit.region'), 'city_id' => __('app.trip.edit.city'), 'address' => __('app.trip.edit.address'), 'notes' => __('app.trip.edit.notes')];
             $stepLabel = str_replace(':n', (string)$num, __('app.trip.edit.step_n'));
             return $stepLabel.', '.($labels[$field] ?? $field);
         }
@@ -248,7 +248,7 @@
                                 ])
                             >
                                 <option value="">— {{ __('app.trip.edit.choose_carrier') }} —</option>
-                                <optgroup label="{{ __('app.carriers.our_carriers') ?? 'Mūsu pārvadātāji' }}">
+                                <optgroup label="{{ __('app.carriers.our_carriers') }}">
                                     @foreach(($carrierCompanies ?? []) as $c)
                                         <option value="{{ $c->id }}">
                                             {{ $c->name }}@if(!empty($c->type)) — {{ $c->type }}@endif
@@ -256,13 +256,13 @@
                                     @endforeach
                                 </optgroup>
                                 @if($externalCarriers->isNotEmpty())
-                                    <optgroup label="{{ __('app.carriers.external_from_directory') ?? 'Ārējie (no direktorijas)' }}">
+                                    <optgroup label="{{ __('app.carriers.external_from_directory') }}">
                                         @foreach($externalCarriers as $ext)
                                             <option value="{{ $ext->id }}">{{ $ext->name }}{{ $ext->country ? ' · ' . $ext->country : '' }}</option>
                                         @endforeach
                                     </optgroup>
                                 @endif
-                                <option value="__third_party_new__">➕ {{ __('app.carriers.new_external') ?? 'Jauns ārējais pārvadātājs' }}</option>
+                                <option value="__third_party_new__">➕ {{ __('app.carriers.new_external') }}</option>
                             </select>
 
                             @error('carrier_company_select')
@@ -627,7 +627,7 @@
                     wire:key="step-{{ $stepKey }}">
                     <div class="px-4 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 bg-white/40 dark:bg-gray-900/20 flex items-center justify-between gap-2">
                         <span class="flex items-center gap-2">
-                            <span class="edit-step-drag-handle cursor-move text-gray-400 hover:text-gray-600 select-none" title="{{ __('app.trip.route.drag_hint') ?? 'Velciet, lai mainītu secību' }}">⋮⋮</span>
+                            <span class="edit-step-drag-handle cursor-move text-gray-400 hover:text-gray-600 select-none" title="{{ __('app.trip.route.drag_hint') }}">⋮⋮</span>
                             {{ __('app.trip.edit.step_n', ['n' => $index + 1]) }}
                         </span>
                     </div>
@@ -657,7 +657,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                             <div>
                                 <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
                                     {{ __('app.trip.edit.country') }} {!! $reqBadge() !!}
@@ -673,12 +673,25 @@
 
                             <div>
                                 <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
-                                    {{ __('app.trip.edit.city') }} {!! $reqBadge() !!}
+                                    {{ __('app.trip.edit.region') }}
+                                </label>
+                                <select wire:model.live="steps.{{ $index }}.region_id" @class([$baseInput, $errInput => $errors->has("steps.$index.region_id"), 'input-error' => $errors->has("steps.$index.region_id")])>
+                                    <option value="">— {{ __('app.trip.edit.choose') }} —</option>
+                                    @foreach(($stepCities[$index]['regions'] ?? []) as $regionId => $region)
+                                        <option value="{{ $regionId }}">{{ is_array($region) ? ($region['name'] ?? ('#'.$regionId)) : $region }}</option>
+                                    @endforeach
+                                </select>
+                                @error("steps.$index.region_id") <div class="text-[11px] text-red-600 mt-1">❗ {{ $message }}</div> @enderror
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
+                                    {{ __('app.trip.edit.city') }}
                                 </label>
                                 <select wire:model.live="steps.{{ $index }}.city_id" @class([$baseInput, $errInput => $errors->has("steps.$index.city_id"), 'input-error' => $errors->has("steps.$index.city_id")])>
                                     <option value="">— {{ __('app.trip.edit.choose') }} —</option>
                                     @foreach(($stepCities[$index]['cities'] ?? []) as $cityId => $city)
-                                        <option value="{{ $cityId }}">{{ is_array($city) ? ($city['name'] ?? ('#'.$cityId)) : $city }}</option>
+                                        <option value="{{ $cityId }}">{{ is_array($city) ? ($city['display_name'] ?? $city['name'] ?? ('#'.$cityId)) : $city }}</option>
                                     @endforeach
                                 </select>
                                 @error("steps.$index.city_id") <div class="text-[11px] text-red-600 mt-1">❗ {{ $message }}</div> @enderror
@@ -686,9 +699,9 @@
 
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
-                                    {{ __('app.trip.edit.address') }} {!! $reqBadge() !!}
+                                    {{ __('app.trip.edit.address') }}
                                 </label>
-                                <input type="text" wire:model.blur="steps.{{ $index }}.address" @class([$baseInput, $errInput => $errors->has("steps.$index.address"), 'input-error' => $errors->has("steps.$index.address")])>
+                                <input type="text" wire:model.blur="steps.{{ $index }}.address" @class([$baseInput, $errInput => $errors->has("steps.$index.address"), 'input-error' => $errors->has("steps.$index.address")]) placeholder="{{ __('app.trip.edit.address') }}">
                                 @error("steps.$index.address") <div class="text-[11px] text-red-600 mt-1">❗ {{ $message }}</div> @enderror
                             </div>
                         </div>
@@ -735,11 +748,13 @@
                 $typeIcon = $type === 'loading' ? '📦' : ($type === 'unloading' ? '📭' : '📍');
 
                 $countryName = $countries[$s['country_id']]['name'] ?? '';
+                $regionName  = isset($s['region_id'], $stepCities[$si]['regions'][$s['region_id']]) ? ($stepCities[$si]['regions'][$s['region_id']]['name'] ?? '') : '';
                 $cityName    = $stepCities[$si]['cities'][$s['city_id']]['name'] ?? '';
                 $addr        = $s['address'] ?? '';
                 $when        = trim(($s['date'] ?? '').' '.($s['time'] ?? ''));
+                $locParts    = array_filter([$countryName, $regionName, $cityName, $addr]);
 
-                return trim($typeIcon.' #'.($si+1).' · '.$when.' · '.$countryName.' '.$cityName.' · '.$addr);
+                return trim($typeIcon.' #'.($si+1).' · '.$when.' · '.implode(', ', $locParts));
             };
 
             $selectedLoadingGlobal   = (array)($trip_loading_step_ids ?? []);

@@ -70,7 +70,7 @@
 
                 {{-- Modelis --}}
                 <div>
-                    <label class="block mb-1 font-medium">Modelis *</label>
+                    <label class="block mb-1 font-medium">{{ __('app.vehicle.model') }} *</label>
                     <input type="text" wire:model.blur="model"
                            class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 @error('model') border-red-500 @enderror">
                     @error('model') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
@@ -97,7 +97,7 @@
 
                 {{-- VIN --}}
                 <div>
-                    <label class="block mb-1 font-medium">VIN *</label>
+                    <label class="block mb-1 font-medium">{{ __('app.vehicle.vin') }} *</label>
                     <input type="text" wire:model.blur="vin"
                            class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 @error('vin') border-red-500 @enderror">
                     @error('vin') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
@@ -109,14 +109,14 @@
 {{-- 🪪 LICENSE (optional) --}}
 {{-- ========================================================= --}}
 <section class="space-y-4">
-    <h3 class="text-xl font-semibold border-b pb-2">🪪 Licence</h3>
+    <h3 class="text-xl font-semibold border-b pb-2">🪪 {{ __('app.vehicle.license_section') }}</h3>
 
     <div class="grid sm:grid-cols-3 gap-4">
         {{-- License number --}}
         <div class="sm:col-span-1">
-            <label class="block mb-1 font-medium">Licences numurs</label>
+            <label class="block mb-1 font-medium">{{ __('app.vehicle.license_number') }}</label>
             <input type="text" wire:model.blur="license_number"
-                   placeholder="piem., LV-123456"
+                   placeholder="{{ __('app.vehicle.license_number_placeholder') }}"
                    class="w-full border rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 @error('license_number') border-red-500 @enderror">
             @error('license_number') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
         </div>
@@ -142,7 +142,10 @@
     <div class="text-sm text-gray-600 bg-gray-50 border rounded-xl p-3">
         <div class="flex items-start gap-2">
             <span class="mt-0.5">💡</span>
-            <div>Neobligāti lauki. Ja norādīti datumi, <span class="font-medium">{{ __('app.truck.show.expires') }}</span> ir jābūt pēc <span class="font-medium">{{ __('app.truck.show.issued') }}</span>.</div>
+            <div>{{ __('app.vehicle.optional_dates_hint', [
+                'expires' => __('app.truck.show.expires'),
+                'issued' => __('app.truck.show.issued'),
+            ]) }}</div>
         </div>
     </div>
 </section>
@@ -212,7 +215,7 @@
         {{-- 3️⃣ APDROŠINĀŠANA --}}
         {{-- ========================================================= --}}
         <section class="space-y-4">
-            <h3 class="text-xl font-semibold border-b pb-2">💼 Apdrošināšana</h3>
+            <h3 class="text-xl font-semibold border-b pb-2">💼 {{ __('app.vehicle.insurance_section') }}</h3>
 
             <div class="grid sm:grid-cols-2 gap-4">
                 <div>

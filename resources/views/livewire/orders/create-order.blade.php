@@ -77,14 +77,14 @@
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-xs text-gray-600">Тип</label>
+                                <label class="block text-xs text-gray-600">{{ __('app.trip.edit.type') }}</label>
                                 <select wire:model="steps.{{ $idx }}.type" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm">
                                     <option value="loading">{{ __('app.orders.step_type_loading') }}</option>
                                     <option value="unloading">{{ __('app.orders.step_type_unloading') }}</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-600">Страна</label>
+                                <label class="block text-xs text-gray-600">{{ __('app.trip.edit.country') }}</label>
                                 <select wire:model.live="steps.{{ $idx }}.country_id" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm">
                                     <option value="">—</option>
                                     @foreach($countries as $cid => $c)
@@ -93,32 +93,41 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-600">Город</label>
-                                <select wire:model="steps.{{ $idx }}.city_id" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm">
+                                <label class="block text-xs text-gray-600">{{ __('app.trip.edit.region') }}</label>
+                                <select wire:model.live="steps.{{ $idx }}.region_id" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm">
                                     <option value="">—</option>
-                                    @foreach($stepCities[$idx]['cities'] ?? [] as $cityId => $city)
-                                        <option value="{{ $cityId }}">{{ is_array($city) ? ($city['name'] ?? $cityId) : (string) $city }}</option>
+                                    @foreach($stepCities[$idx]['regions'] ?? [] as $rid => $region)
+                                        <option value="{{ $rid }}">{{ is_array($region) ? ($region['name'] ?? '') : $region }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-600">Адрес</label>
+                                <label class="block text-xs text-gray-600">{{ __('app.trip.edit.city') }}</label>
+                                <select wire:model="steps.{{ $idx }}.city_id" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm">
+                                    <option value="">—</option>
+                                    @foreach($stepCities[$idx]['cities'] ?? [] as $cityId => $city)
+                                        <option value="{{ $cityId }}">{{ is_array($city) ? ($city['display_name'] ?? $city['name'] ?? $cityId) : (string) $city }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-600">{{ __('app.orders.form.address') }}</label>
                                 <input type="text" wire:model="steps.{{ $idx }}.address" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-600">Дата</label>
+                                <label class="block text-xs text-gray-600">{{ __('app.orders.form.date') }}</label>
                                 <input type="date" wire:model="steps.{{ $idx }}.date" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-600">Время</label>
+                                <label class="block text-xs text-gray-600">{{ __('app.orders.form.time') }}</label>
                                 <input type="time" wire:model="steps.{{ $idx }}.time" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-600">Контакт (телефон)</label>
+                                <label class="block text-xs text-gray-600">{{ __('app.orders.form.contact_phone') }}</label>
                                 <input type="text" wire:model="steps.{{ $idx }}.contact_phone" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="+371 ...">
                             </div>
                             <div class="sm:col-span-2">
-                                <label class="block text-xs text-gray-600">Заметки по шагу</label>
+                                <label class="block text-xs text-gray-600">{{ __('app.orders.form.step_notes') }}</label>
                                 <input type="text" wire:model="steps.{{ $idx }}.notes" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                             </div>
                         </div>
@@ -191,25 +200,25 @@
                                     <input type="number" step="0.001" wire:model="cargos.{{ $idx }}.weight_kg" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Net kg</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.net_kg') }}</label>
                                     <input type="number" step="0.001" wire:model="cargos.{{ $idx }}.net_weight" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Gross kg</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.gross_kg') }}</label>
                                     <input type="number" step="0.001" wire:model="cargos.{{ $idx }}.gross_weight" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Tonnes</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.tonnes') }}</label>
                                     <input type="number" step="0.001" wire:model="cargos.{{ $idx }}.tonnes" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                             </div>
                             <div class="sm:col-span-2 grid grid-cols-2 sm:grid-cols-6 gap-2">
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">HS / Customs</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.hs_customs') }}</label>
                                     <input type="text" wire:model="cargos.{{ $idx }}.customs_code" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Packages</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.packages') }}</label>
                                     <input type="number" step="1" wire:model="cargos.{{ $idx }}.packages" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
@@ -217,7 +226,7 @@
                                     <input type="number" step="1" wire:model="cargos.{{ $idx }}.pallets" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Units</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.units') }}</label>
                                     <input type="number" step="1" wire:model="cargos.{{ $idx }}.units" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
@@ -225,17 +234,17 @@
                                     <input type="number" step="0.001" wire:model="cargos.{{ $idx }}.volume_m3" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">LM</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.lm') }}</label>
                                     <input type="number" step="0.001" wire:model="cargos.{{ $idx }}.loading_meters" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                             </div>
                             <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-4 gap-2">
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">ADR / Hazmat</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.adr_hazmat') }}</label>
                                     <input type="text" wire:model="cargos.{{ $idx }}.hazmat" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Temperature</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.temperature') }}</label>
                                     <input type="text" wire:model="cargos.{{ $idx }}.temperature" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="+2..+6">
                                 </div>
                                 <div class="flex items-end">
@@ -247,11 +256,11 @@
                             </div>
                             <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Instructions</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.instructions') }}</label>
                                     <input type="text" wire:model="cargos.{{ $idx }}.instructions" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] text-gray-500">Remarks</label>
+                                    <label class="block text-[11px] text-gray-500">{{ __('app.trip.edit.remarks') }}</label>
                                     <input type="text" wire:model="cargos.{{ $idx }}.remarks" class="w-full border border-gray-300 rounded px-2 py-1.5 text-sm" placeholder="—">
                                 </div>
                             </div>

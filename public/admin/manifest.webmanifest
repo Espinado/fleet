@@ -1,8 +1,8 @@
 {
-  "name": "Fleet Manager",
+  "name": "Fleet Management",
   "short_name": "Fleet",
   "version": "1.4",
-  "description": "Админка Fleet Manager",
+  "description": "Админка Fleet Management",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -107,6 +107,7 @@
                     @foreach($transportOrder->steps as $step)
                         @php
                             $country = $step->country_id && function_exists('getCountryById') ? getCountryById((int)$step->country_id) : null;
+                            $region = ($step->region_id && function_exists('getRegionNameById')) ? getRegionNameById($step->region_id) : null;
                             $city = ($step->country_id && $step->city_id && function_exists('getCityNameByCountryId')) ? getCityNameByCountryId((int)$step->country_id, $step->city_id) : null;
                         @endphp
                         <li class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 text-sm">
@@ -116,7 +117,7 @@
                             <span class="font-medium text-gray-700">{{ $step->date?->format('d.m.Y') ?? '—' }}{{ $step->time ? ' ' . $step->time : '' }}</span>
                             <span class="text-gray-600">
                                 @php
-                                    $parts = array_filter([$city, $country]);
+                                    $parts = array_filter([$city, $region, $country]);
                                     $location = implode(', ', $parts);
                                     if ($step->address) {
                                         $location = $location ? $location . ' — ' . $step->address : $step->address;
@@ -131,10 +132,10 @@
                 <div class="mt-4 pt-4 border-t border-gray-100">
                     <p class="text-xs text-gray-500 mb-2">{{ __('app.orders.route_calc.title') }}</p>
                     <p class="text-xs text-gray-500 mb-2">{{ __('app.orders.route_calc.vehicle_type') }}</p>
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                         <button type="button" wire:click="calculateRouteDistance"
                                 wire:loading.attr="disabled"
-                                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold shadow-sm hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 min-h-[44px] touch-manipulation disabled:opacity-50 transition-colors min-w-[18rem]">
+                                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold shadow-sm hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 min-h-[44px] touch-manipulation disabled:opacity-50 transition-colors w-full sm:w-auto sm:min-w-[18rem]">
                             <span wire:loading.remove wire:target="calculateRouteDistance">📏 {{ __('app.orders.route_calc.btn') }}</span>
                             <span wire:loading wire:target="calculateRouteDistance" class="inline-flex items-center gap-2">
                                 <span class="inline-block h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" aria-hidden="true"></span>
@@ -142,17 +143,16 @@
                             </span>
                         </button>
                         @if($routeSummary)
-                            <span class="inline-flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
-                                <span class="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-blue-800">
-                                    <span class="text-blue-600 font-medium">{{ __('app.orders.route_calc.distance') }}:</span>
+                            <div class="flex flex-col sm:flex-row flex-wrap gap-2 min-w-0">
+                                <span class="inline-flex flex-col sm:flex-row sm:items-baseline gap-0.5 rounded-md bg-blue-50 px-2.5 py-1.5 text-blue-800 text-sm min-w-0">
+                                    <span class="text-blue-600 font-medium shrink-0">{{ __('app.orders.route_calc.distance') }}:</span>
                                     <strong>{{ number_format($routeSummary['distance_km'], 0, '.', ' ') }} km</strong>
                                 </span>
-                                <span class="text-gray-400" aria-hidden="true">·</span>
-                                <span class="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 text-emerald-800">
-                                    <span class="text-emerald-600 font-medium">{{ __('app.orders.route_calc.duration') }}:</span>
+                                <span class="inline-flex flex-col sm:flex-row sm:items-baseline gap-0.5 rounded-md bg-emerald-50 px-2.5 py-1.5 text-emerald-800 text-sm min-w-0">
+                                    <span class="text-emerald-600 font-medium shrink-0">{{ __('app.orders.route_calc.duration') }}:</span>
                                     <strong>{{ $this->formatRouteDuration($routeSummary['duration_minutes']) }}</strong>
                                 </span>
-                            </span>
+                            </div>
                         @endif
                         @if($routeSummaryError)
                             <span class="text-sm text-amber-700">{{ $routeSummaryError }}</span>

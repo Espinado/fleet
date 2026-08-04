@@ -476,7 +476,7 @@
                             <form wire:submit.prevent="savePayment" class="space-y-2">
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label class="block text-[11px] text-gray-600 mb-1">Date</label>
+                                        <label class="block text-[11px] text-gray-600 mb-1">{{ __('app.inv.payment.date') }}</label>
                                         <input
                                             type="date"
                                             wire:model.blur="payment_date"
@@ -487,7 +487,7 @@
                                         @enderror
                                     </div>
                                     <div>
-                                        <label class="block text-[11px] text-gray-600 mb-1">Amount</label>
+                                        <label class="block text-[11px] text-gray-600 mb-1">{{ __('app.inv.payment.amount') }}</label>
                                         <input
                                             type="number"
                                             step="0.01"

@@ -1,0 +1,19 @@
+
+7-Zip (a) 24.09 (x86) : Copyright (c) 1999-2024 Igor Pavlov : 2024-11-29
+
+Scanning the drive for archives:
+1 file, 849497 bytes (830 KiB)
+
+Extracting archive: C:\laragon\www\vsedetali\vendor\composer\tmp-a63e4c7d71d991d20771257e12e6a084.zip
+--
+Path = C:\laragon\www\vsedetali\vendor\composer\tmp-a63e4c7d71d991d20771257e12e6a084.zip
+Type = zip
+Physical Size = 849497
+Comment = a7db5758d7693f589412ec4a768f13077960f1e8
+
+Everything is Ok
+
+Folders: 558
+Files: 1140
+Size:       1536348
+Compressed: 849497

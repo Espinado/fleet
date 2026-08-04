@@ -1,6 +1,6 @@
 # Vadītāja rokasgrāmata — Fleet Manager
 
-**Krievu valodā:** [manager-manual.md](manager-manual.md)
+**Krievu valodā:** [manager-manual.md](manager-manual.md) · **Pilna versija:** [admin-manual.md](admin-manual.md) · **Šofera lietotne:** [driver-manual.md](driver-manual.md)
 
 Norādījumi darbam ar Fleet Manager tīmekļa lietotni: visi sadalījumi un galvenās darbības lietotājam ar pilnu piekļuvi.
 

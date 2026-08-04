@@ -8,6 +8,7 @@ use App\Models\OrderCargo;
 use App\Models\OrderStep;
 use App\Models\TransportOrder;
 use App\Models\Trip;
+use App\Services\Location\LocationRepository;
 use Illuminate\Support\Str;
 use Livewire\Component;
 
@@ -53,6 +54,7 @@ class EditOrder extends Component
                 'uid'           => (string) Str::uuid(),
                 'type'          => $s->type ?? 'loading',
                 'country_id'    => $s->country_id,
+                'region_id'     => $s->region_id,
                 'city_id'       => $s->city_id,
                 'address'       => $s->address,
                 'date'          => $s->date?->format('Y-m-d'),
@@ -62,9 +64,8 @@ class EditOrder extends Component
                 'notes'         => $s->notes,
             ];
             $this->stepCities[] = [
-                'cities' => function_exists('getCitiesByCountryId') && $s->country_id
-                    ? (getCitiesByCountryId((int) $s->country_id) ?? [])
-                    : [],
+                'regions' => function_exists('getRegionsByCountryId') && $s->country_id ? (getRegionsByCountryId((int) $s->country_id) ?? []) : [],
+                'cities'  => function_exists('getCitiesByCountryId') && $s->country_id ? (getCitiesByCountryId((int) $s->country_id) ?? []) : [],
             ];
         }
 
@@ -116,6 +117,7 @@ class EditOrder extends Component
             'uid'           => (string) Str::uuid(),
             'type'          => 'loading',
             'country_id'    => null,
+            'region_id'     => null,
             'city_id'       => null,
             'address'       => null,
             'date'          => null,
@@ -124,7 +126,7 @@ class EditOrder extends Component
             'order'         => count($this->steps) + 1,
             'notes'         => null,
         ];
-        $this->stepCities[] = ['cities' => []];
+        $this->stepCities[] = ['regions' => [], 'cities' => []];
     }
 
     public function removeStep(int $index): void
@@ -144,9 +146,9 @@ class EditOrder extends Component
         $stepIndex = (int) ($parts[0] ?? 0);
         $field = $parts[1] ?? null;
         if ($field === 'country_id' && isset($this->stepCities[$stepIndex])) {
-            $this->stepCities[$stepIndex]['cities'] = function_exists('getCitiesByCountryId')
-                ? (getCitiesByCountryId((int) $value) ?? [])
-                : [];
+            $this->stepCities[$stepIndex]['regions'] = function_exists('getRegionsByCountryId') ? (getRegionsByCountryId((int) $value) ?? []) : [];
+            $this->stepCities[$stepIndex]['cities'] = function_exists('getCitiesByCountryId') ? (getCitiesByCountryId((int) $value) ?? []) : [];
+            $this->steps[$stepIndex]['region_id'] = null;
             $this->steps[$stepIndex]['city_id'] = null;
         }
     }
@@ -158,9 +160,9 @@ class EditOrder extends Component
         }
         $id = $countryId !== null && $countryId !== '' ? (int) $countryId : null;
         $this->steps[$stepIndex]['country_id'] = $id;
-        $this->stepCities[$stepIndex]['cities'] = $id !== null && function_exists('getCitiesByCountryId')
-            ? (getCitiesByCountryId($id) ?? [])
-            : [];
+        $this->stepCities[$stepIndex]['regions'] = $id !== null && function_exists('getRegionsByCountryId') ? (getRegionsByCountryId($id) ?? []) : [];
+        $this->stepCities[$stepIndex]['cities'] = $id !== null && function_exists('getCitiesByCountryId') ? (getCitiesByCountryId($id) ?? []) : [];
+        $this->steps[$stepIndex]['region_id'] = null;
         $this->steps[$stepIndex]['city_id'] = null;
     }
 
@@ -245,6 +247,7 @@ class EditOrder extends Component
                 'transport_order_id' => $this->transportOrder->id,
                 'type'               => $s['type'] ?? 'loading',
                 'country_id'         => $s['country_id'] ?? null,
+                'region_id'          => $s['region_id'] ?? null,
                 'city_id'            => $s['city_id'] ?? null,
                 'address'            => $s['address'] ?? null,
                 'date'               => !empty($s['date']) ? $s['date'] : null,
@@ -295,7 +298,7 @@ class EditOrder extends Component
     {
         $companies = Company::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']);
         $clients = \App\Models\Client::query()->orderBy('company_name')->get(['id', 'company_name']);
-        $countries = config('countries', []);
+        $countries = app(\App\Services\Location\LocationRepository::class)->getCountries();
 
         // Рейсы с заполненными водителем, тягачом и прицепом — для выбора при статусе «Конвертирован»
         $trips = collect();

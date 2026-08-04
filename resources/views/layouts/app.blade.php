@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Fleet Manager') }} - @yield('title')</title>
+    <title>{{ config('app.name', 'Fleet Management') }} - @yield('title')</title>
 
     {{-- jQuery + Select2 (для всех select2-полей в админке) --}}
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -49,7 +49,7 @@
         <div class="p-4 border-b flex justify-between items-center gap-2">
             <div class="flex items-center gap-2 min-w-0">
                 <img src="{{ asset('images/icons/fleet.png') }}" alt="" class="rounded-lg shrink-0 object-cover w-8 h-8 md:w-10 md:h-10">
-                <span class="text-lg font-bold text-gray-800 truncate">{{ config('app.name', 'Fleet Manager') }}</span>
+                <span class="text-lg font-bold text-gray-800 truncate">{{ config('app.name', 'Fleet Management') }}</span>
             </div>
             <button id="closeSidebar" class="md:hidden text-gray-500 hover:text-gray-700 text-xl shrink-0">✖</button>
         </div>
@@ -202,7 +202,7 @@
             <div class="mt-4 pt-4 border-t border-gray-200">
                 <button type="button" id="btn-enable-push"
                         class="{{ $navBase }} {{ $navIdle }} w-full text-left flex items-center gap-2">
-                    🔔 Включить уведомления
+                    {{ __('app.push.enable') }}
                 </button>
                 <p id="push-status" class="text-xs text-gray-500 mt-1 px-3 hidden" role="status" aria-live="polite"></p>
             </div>
@@ -481,8 +481,15 @@
     @endif
 
     {{-- Общая карта (страница /map): Leaflet или Google Maps в зависимости от MAP_PROVIDER --}}
+    @php
+        $mapI18n = [
+            'standing' => __('app.map.standing'),
+            'speed_unit' => __('app.map.speed_unit'),
+        ];
+    @endphp
     <script>
     (function() {
+        var mapI18n = @json($mapI18n);
         var leafletUrl = @json(config('mapon.use_local_leaflet') ? asset('vendor/leaflet/leaflet.js') : config('mapon.leaflet_js_url'));
         function addMarkersToLayer(layer, units) {
             if (!layer || !units || !units.length) return;
@@ -510,9 +517,9 @@
             var num = (u.number || '').trim();
             var moving = (u.state_name || '') === 'moving';
             if (moving && u.speed != null && !isNaN(u.speed)) {
-                return num + ' · ' + Math.round(u.speed) + ' km/h';
+                return num + ' · ' + Math.round(u.speed) + ' ' + mapI18n.speed_unit;
             }
-            return num + ' · Stāv';
+            return num + ' · ' + mapI18n.standing;
         }
         function fleetMapEscapeHtml(s) {
             var div = document.createElement('div');
@@ -854,8 +861,20 @@
     </script>
     {{-- Кнопка «Включить уведомления» — делегирование + обновление актуальных элементов из DOM --}}
     @if(config('webpush.vapid.public_key'))
+    @php
+        $pushI18n = [
+            'enable' => __('app.push.enable'),
+            'checking' => __('app.push.checking'),
+            'enabled' => __('app.push.enabled'),
+            'done' => __('app.push.done'),
+            'error_script' => __('app.push.error_script'),
+            'error_prefix' => __('app.push.error_prefix'),
+            'error_permission' => __('app.push.error_permission'),
+        ];
+    @endphp
     <script>
         (function() {
+            var i18n = @json($pushI18n);
             function updateUi(btnText, statusText) {
                 var btn = document.getElementById('btn-enable-push');
                 var statusEl = document.getElementById('push-status');
@@ -864,27 +883,27 @@
             }
             function runSubscribe(btn) {
                 if (!btn || !window.subscribeForPush) {
-                    updateUi('🔔 Включить уведомления', 'Ошибка: скрипт не загружен. Обновите страницу (F5).');
+                    updateUi(i18n.enable, i18n.error_script);
                     return;
                 }
                 var origText = btn.textContent;
                 btn.disabled = true;
-                updateUi('Проверка…', '');
+                updateUi(i18n.checking, '');
                 window.fleetPushStatus = function (s) { updateUi(s || origText, s || ''); };
                 window.fleetPushMessage = function (s) { updateUi(document.getElementById('btn-enable-push') ? document.getElementById('btn-enable-push').textContent : origText, s || ''); };
-                window.fleetPushSuccess = function () { updateUi('🔔 Уведомления включены', 'Готово.'); };
+                window.fleetPushSuccess = function () { updateUi(i18n.enabled, i18n.done); };
                 window.subscribeForPush().then(function (ok) {
                     if (ok) {
-                        updateUi('🔔 Уведомления включены', 'Готово.');
+                        updateUi(i18n.enabled, i18n.done);
                     } else {
                         var statusEl = document.getElementById('push-status');
-                        var msg = (statusEl && statusEl.textContent) ? statusEl.textContent : 'Не удалось. Разрешите уведомления: замок в адресной строке → Настройки сайта → Уведомления → Разрешить.';
-                        updateUi('🔔 Включить уведомления', msg);
+                        var msg = (statusEl && statusEl.textContent) ? statusEl.textContent : i18n.error_permission;
+                        updateUi(i18n.enable, msg);
                     }
                 }).catch(function (err) {
                     var errMsg = (err && err.message) ? err.message : String(err);
                     console.error('Push subscribe error', err);
-                    updateUi('🔔 Включить уведомления', 'Ошибка: ' + errMsg);
+                    updateUi(i18n.enable, i18n.error_prefix + ' ' + errMsg);
                 });
             }
             document.body.addEventListener('click', function (e) {
