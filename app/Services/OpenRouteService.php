@@ -9,13 +9,15 @@ use Illuminate\Support\Facades\Log;
 class OpenRouteService
 {
     protected string $baseUrl;
+    protected string $geocodeUrl;
     protected string $apiKey;
     protected int $timeout;
     protected string $profile;
 
     public function __construct()
     {
-        $this->baseUrl = rtrim(config('openrouteservice.base_url', 'https://api.openrouteservice.org'), '/');
+        $this->baseUrl = rtrim(config('openrouteservice.base_url', 'https://api.heigit.org/openrouteservice'), '/');
+        $this->geocodeUrl = rtrim(config('openrouteservice.geocode_url', 'https://api.heigit.org/pelias/v1/search'), '?');
         $this->apiKey = config('openrouteservice.api_key', '');
         $this->timeout = config('openrouteservice.timeout', 15);
         $this->profile = config('openrouteservice.profile', 'driving-car');
@@ -52,9 +54,8 @@ class OpenRouteService
             return null;
         }
 
-        $url = $this->baseUrl . '/geocode/search';
         $response = Http::timeout($this->timeout)
-            ->get($url, [
+            ->get($this->geocodeUrl, [
                 'api_key' => $this->apiKey,
                 'text' => $address,
                 'size' => 1,

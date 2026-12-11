@@ -29,5 +29,7 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="OPENROUTESERVICE_BASE_URL" value="https://api.heigit.org/openrouteservice"/>
+        <env name="OPENROUTESERVICE_GEOCODE_URL" value="https://api.heigit.org/pelias/v1/search"/>
     </php>
 </phpunit>
